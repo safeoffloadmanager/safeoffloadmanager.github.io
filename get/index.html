@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A0d/Mzsf/nOfbP9+XcyE+r3PzVBcqHYoHL4H+tUJ6y0=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
+<style>
+:root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1008px;margin:0 auto;padding:24px 24px 48px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3,b{font-weight:500}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:500}.brand svg{color:var(--accent);flex:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0 40px}
+h1{font-size:40px;line-height:44px;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--text2);margin-top:16px;max-width:46ch}
+.trial{margin-top:12px;font-weight:500}
+/* the app's own download card, with the sample every new user sees after Skip for now */
+.view{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.view .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.view .st{color:var(--ok);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:60.8%;background:var(--accent);border-radius:4px}
+.ends,.view dd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--text2)}
+.view dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.view dt{color:var(--muted);font-size:13px;line-height:16px}.view dd{margin:4px 0 0;font-size:16px;line-height:24px;white-space:nowrap}
+/* downloads: the button is the last thing in each card, so both always share one line */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.os{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.os h2{display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px}.os h2 svg{color:var(--text2);flex:none}
+.os p{color:var(--text2);font-size:15px;margin:4px 0 20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:auto;padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:500;text-decoration:none;text-align:center;transition:opacity .15s ease}
+@keyframes spin{to{transform:rotate(1turn)}}.btn.busy{opacity:1!important;font-size:0!important;cursor:progress;pointer-events:none}.btn.busy::before{content:"";display:inline-block;width:16px;height:16px;box-sizing:border-box;vertical-align:middle;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}.btn.busy::after{content:attr(data-busy);font-size:15px;margin-left:10px;vertical-align:middle}@media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2.4s}}
+.btn:hover{opacity:.9}.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.under{color:var(--muted);font-size:14px;line-height:20px;margin-top:16px;display:grid;gap:4px}
+.under b{color:var(--text2)}
+.phone{display:none;background:var(--panel2);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+.sec h2{font-size:20px;line-height:28px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;margin-bottom:16px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--panel2)}
+.tabs button{min-height:32px;padding:4px 16px;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.tabs button.on{background:var(--bg);color:var(--text)}
+ol.s{list-style:none;counter-reset:n}
+ol.s>li{counter-increment:n;position:relative;padding:16px 0 16px 32px;border-top:1px solid var(--line)}
+ol.s>li:before{content:counter(n);position:absolute;left:0;top:16px;color:var(--muted);font-family:var(--mono)}
+ol.s b{display:block}ol.s span,ol.s ul{color:var(--text2);font-size:15px}ol.s ul{padding-left:20px;margin-top:4px}
+.note{color:var(--muted);font-size:14px;line-height:20px;padding-top:16px;border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:56px}
+.safe{margin-top:56px}.safe .in{color:var(--text2);margin-top:4px}.safe dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:16px 0 0}.safe dl div{border-top:1px solid var(--line);padding:16px 0 24px}.safe dt{font-weight:500}.safe dd{margin:4px 0 0;color:var(--text2);font-size:15px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:16px 0}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;color:var(--muted);transition:transform .15s ease}details[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--text2);font-size:15px;padding:0 32px 16px 0}
+.fp{padding-bottom:16px;font-size:14px;line-height:20px;color:var(--text2)}.fp code{display:block;font:13px/20px var(--mono);word-break:break-all;color:var(--muted)}.fp div+div{margin-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.beta{color:var(--muted);font-size:14px;margin-top:16px}.beta:empty{display:none}.bad{color:var(--bad)}
+@media (max-width:760px){.w{padding:16px 16px 40px}.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 24px}h1{font-size:32px;line-height:36px}.cols,.faq{grid-template-columns:1fr;gap:40px;margin-top:40px}.faq{gap:16px}footer{margin-top:40px}footer a{padding:8px 0}.tabs button{min-height:40px}}
+@media (max-width:760px){.safe{margin-top:40px}.safe dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.safe dl{grid-template-columns:1fr}.safe dl div{padding-bottom:16px}}
+@media (max-width:560px){.dl{grid-template-columns:1fr}.view dd{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
+
+<div class="hero">
+  <div>
+    <h1>Copy big shared folders without starting over</h1>
+    <p class="sub">Paste a Dropbox, Google Drive or OneDrive folder link and it saves everything to your computer. If the internet or power goes, it carries on from the same point.</p>
+    <p class="trial">Free for 14 days, no card needed</p>
+  </div>
+  <div class="view" role="img" aria-label="Example from the app: a folder called Project files, 60.8 percent downloaded, 14 of 24 files done">
+    <div class="top"><b>Project files</b><span class="st">Downloading</span></div>
+    <div class="bar"><i></i></div>
+    <div class="ends"><span>60.8%</span><span>65.3 GB of 108 GB</span></div>
+    <dl><div><dt>Files done</dt><dd>14 of 24</dd></div><div><dt>Speed</dt><dd>12.4 MB/s</dd></div><div><dt>Time left</dt><dd>58 min</dd></div></dl>
+  </div>
+</div>
+
+<p class="phone" id="phone">You are on a phone. Open this page on your computer to install the app.</p>
+<div class="dl">
+  <div class="os">
+    <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Windows</h2>
+    <p>Windows 10 or 11, about 40 MB</p>
+    <a class="btn busy" data-busy="Checking the version…" id="dlW" href="#" target="_top" rel="noopener" aria-disabled="true">Checking the version&hellip;</a>
+  </div>
+  <div class="os">
+    <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16"/><path d="M2.5 16h19v1a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>Mac</h2>
+    <p>macOS 11 or newer with an Apple chip, about 12 MB</p>
+    <a class="btn busy" data-busy="Checking the version…" id="dlM" href="#" target="_top" rel="noopener" aria-disabled="true">Checking the version&hellip;</a>
+  </div>
+</div>
+<div class="under"><div id="news" aria-live="polite"></div><div>Mac with an Intel chip? A version is available on request through Ask for help below.</div></div>
+
+<div class="cols">
+<div class="sec">
+  <div class="hd"><h2>Install it</h2><div class="tabs"><button id="tW" class="on" type="button" aria-pressed="true">Windows</button><button id="tM" type="button" aria-pressed="false">Mac</button></div></div>
+  <ol class="s" id="stW">
+    <li><b>Download and open the file</b><span>Open SafeOffloadManager-Setup.exe from your Downloads.</span></li>
+    <li><b>If Windows says &ldquo;protected your PC&rdquo;</b><span>Click More info, then Run anyway. Windows shows this for new programs.</span></li>
+    <li><b>Click Install</b><span>The app opens by itself when it is done and adds an icon to your Desktop.</span></li>
+  </ol>
+  <ol class="s" id="stM" style="display:none">
+    <li><b>Download and open the file</b><span>Open the zip from your Downloads, then the .dmg inside it. A small window opens.</span></li>
+    <li><b>Drag the app into Applications</b><span>Drag Safe Offload Manager onto the Applications folder in that window.</span></li>
+    <li><b>Allow it the first time</b><span>macOS shows &ldquo;Not Opened&rdquo; because the app is new to it. This happens only once.</span>
+      <ul><li>Click Done</li><li>Open Apple menu &rarr; System Settings &rarr; Privacy &amp; Security</li><li>Scroll to Security, where it says the app was blocked</li><li>Click Open Anyway, confirm with your Mac password or Touch ID, then click Open</li></ul></li>
+  </ol>
+  <p class="note" id="upW">Already have it? Open the app and click Install and restart when it shows Update available.</p>
+  <p class="note" id="upM" style="display:none">Already have it? Open the app and click Install and restart when it shows Update available. Versions older than 1.5.2 need this download once: drag the new app over the old one.</p>
+</div>
+
+<div class="sec">
+  <div class="hd"><h2>Use it</h2></div>
+  <ol class="s">
+    <li><b>Look around first, if you like</b><span>Click Skip for now at the bottom right to see the whole app with a sample download. No account needed.</span></li>
+    <li><b>Create your free account</b><span>Type your name, e-mail and a password, then enter the 6-digit code we e-mail you. Already have an account? Sign in.</span></li>
+    <li><b>Click New download and paste the link</b><span>Use a Dropbox, Google Drive or OneDrive folder link that is shared as &ldquo;Anyone with the link&rdquo;.</span></li>
+    <li><b>Choose where to save</b><span>Pick a folder on a drive with enough space. You can add more than one.</span></li>
+    <li><b>Click Start downloading</b><span>You can close the app or switch the computer off. It carries on from the same point next time.</span></li>
+  </ol>
+</div>
+</div>
+
+<div class="sec safe">
+  <h2>Why it is safe</h2>
+  <p class="in">What happens to your files, your links and your password.</p>
+  <dl>
+    <div><dt>Your files come straight to you</dt><dd>They go from Dropbox, Google Drive or OneDrive directly to your computer. They never pass through our server, and we cannot see or open them.</dd></div>
+    <div><dt>Your Drive stays as it is</dt><dd>The app only downloads. It cannot change, move or delete anything in the shared folder.</dd></div>
+    <div><dt>No Google or Dropbox password</dt><dd>You only paste a shared link. The app never asks you to sign in to your Drive or Dropbox.</dd></div>
+    <div><dt>Your login is encrypted</dt><dd>Your login details are encrypted when they are sent and when they are saved on your computer. Nobody can read your password, not even us.</dd></div>
+    <div><dt>It saves only where you choose</dt><dd>You pick the folder. If files are already there, you can skip them, replace only the different ones or overwrite.</dd></div>
+    <div><dt>No card, no ads</dt><dd>You start without payment details. We do not sell your details or share them with advertisers.</dd></div>
+  </dl>
+</div>
+
+<div class="faq">
+  <div class="sec"><h2>Questions</h2></div>
+  <div id="qs">
+  <details><summary>Why does Windows or Mac show a warning?</summary><p>That message means the app is new and does not have a paid Microsoft or Apple certificate yet. It does not mean a virus was found. Download it only from this page. To be extra sure, you can scan the file on virustotal.com before you open it.</p></details>
+  <details><summary>Which features are in the free trial?</summary><p>All of them, including Phone link (send links and watch progress from your phone), the download schedule and e-mail reports. After the trial, those three are part of the Pro and Lifetime plans.</p></details>
+  <details><summary>What if the drive is nearly full?</summary><p>Add a second save folder. When the first drive is almost full, the next folder takes over. The app pauses before a disk fills up, and carries on when you free space.</p></details>
+  <details><summary>I cannot sign in, or my trial ended</summary><p>Check the spelling (the password is case-sensitive) or use Forgot password. If your 14 days are over, or something still fails, tell us through Ask for help and we will get back to you.</p></details>
+  <details><summary>What do you record about my use?</summary><p>Simple counts: how often the app is opened, how many downloads, and which features are used. If something fails, also the step and the kind of problem, such as "disk full". Never file names, folder names or links. The Terms &amp; privacy page has the full list.</p></details>
+  <details><summary>The link does not download</summary><p>The folder must be shared as &ldquo;Anyone with the link&rdquo;. Private folders that need a sign-in cannot be downloaded.</p></details>
+  <details><summary>How do I check the file is genuine?</summary><p>Compare the SHA-256 fingerprint of the file you downloaded with these.</p><div class="fp"><div>Windows<code id="fpW">&hellip;</code></div><div>Mac (the zip)<code id="fpM">&hellip;</code></div></div></details>
+  </div>
+</div>
+
+<footer><a id="gw" href="#" target="_top">Windows guide</a><a id="gm" href="#" target="_top">Mac guide</a><a id="gh" href="#" target="_top">Ask for help</a><a id="gt" href="#" target="_top">Terms &amp; privacy</a></footer>
+</div>
+<script>
+var SHEET = '1dDVHiinkgmczgP2skW7-5_bFO7pPZaNtn9Z3OlMmprQ';
+function $(i) { return document.getElementById(i); }
+var base = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec';
+if (base) { $('gw').href = base + '?page=guide'; $('gm').href = base + '?page=guide-mac'; $('gh').href = base + '?page=help'; $('gt').href = base + '?page=terms'; } else { $('gw').style.display = $('gm').style.display = $('gh').style.display = $('gt').style.display = 'none'; }
+[].forEach.call(document.querySelectorAll('summary'), function (e) { e.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'); });
+function fail() { $('news').innerHTML = '<span class="bad">Could not read the latest version. Check your internet and refresh the page.</span>'; $('dlW').classList.remove('busy'); $('dlM').classList.remove('busy'); $('dlW').textContent = $('dlM').textContent = 'Not available right now'; }
+function pick(i) {
+  var W = i === 'W';
+  $('stW').style.display = $('upW').style.display = W ? '' : 'none'; $('stM').style.display = $('upM').style.display = W ? 'none' : '';
+  $('tW').className = W ? 'on' : ''; $('tM').className = W ? '' : 'on'; $('tW').setAttribute('aria-pressed', W); $('tM').setAttribute('aria-pressed', !W);
+}
+$('tW').onclick = function () { pick('W'); }; $('tM').onclick = function () { pick('M'); };
+var ua = navigator.userAgent;
+if (/iPhone|iPad|Android/.test(ua)) $('phone').style.display = 'block'; else if (/Mac/.test(ua)) pick('M');
+function fill(row, sfx, os) {
+  var a = $('dl' + sfx), ver = row.ver, m = row.link.match(/\/d\/([\w-]{10,})/) || row.link.match(/[?&]id=([\w-]{10,})/);
+  $('fp' + sfx).textContent = row.sha || 'Not listed';
+  a.classList.remove('busy');
+  if (!ver || !m) { a.textContent = 'Not published yet'; return; }
+  a.href = 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); a.textContent = 'Download ' + ver + ' for ' + os;
+  a.onclick = function () { setTimeout(function () { a.setAttribute('data-busy', 'Starting your download…'); a.classList.add('busy'); }, 0); setTimeout(function () { a.classList.remove('busy'); }, 5000); };
+}
+window.__som = function (r) {
+  try {
+    var get = function (n) { var c = r.table.rows[n] ? r.table.rows[n].c : [], v = function (i) { return c && c[i] && c[i].v != null ? String(c[i].v).trim() : ''; }; return {ver: v(0), link: v(1), sha: v(2), notes: v(3)}; };
+    var w = get(0), mac = get(1); fill(w, 'W', 'Windows'); fill(mac, 'M', 'Mac');
+    if (w.ver && w.notes) { var b = document.createElement('b'); b.textContent = 'New in ' + w.ver + ': '; $('news').textContent = ''; $('news').appendChild(b); $('news').appendChild(document.createTextNode(w.notes)); }
+  } catch (e) { fail(); }
+};
+var s = document.createElement('script');
+s.src = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=out:json;responseHandler:__som&range=A1:D2&headers=0';
+s.onerror = fail; document.body.appendChild(s);
+</script></body></html>
