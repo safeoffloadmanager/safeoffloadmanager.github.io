@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Your quotation - Safe Offload Manager</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-osL81vQEPKgbDs0BXKknHoe53QhATaG7LuO7TVslFhU='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Your private quotation page."><meta property="og:title" content="Your Safe Offload Manager quotation"><meta property="og:description" content="See your quotation, pay, or ask for a change."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kz5ONfMa2oM5vBK6O7WR2+PRE4O9CBVIbZYvk15zdhw='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Your private quotation page."><meta property="og:title" content="Your Safe Offload Manager quotation"><meta property="og:description" content="See your quotation, pay, or ask for a change."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
@@ -97,18 +97,18 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
     </section>
     <section class="bx" id="ch" hidden><h2>Ask for a change</h2><p>We send you a new quotation.</p><form class="fl" id="chF" novalidate><label for="chN">Licences you want <i>(one for each person)</i></label><input id="chN" type="number" inputmode="numeric" min="1"><label for="chM">What else should change? <i>(optional)</i></label><textarea id="chM" maxlength="600"></textarea><div class="er" id="chE" role="alert"></div><button class="btn" id="chGo" type="submit" data-busy="Sending">Send request</button></form><p class="say" id="chOk" role="status"></p></section>
     <section class="bx" id="hp" hidden><h2>Get help</h2><p id="hpP">Write what you need. We answer by e-mail within 24 hours.</p><form class="fl" id="hpF" novalidate><label for="hpM">Your message</label><textarea id="hpM" maxlength="1500"></textarea><div class="er" id="hpE" role="alert"></div><button class="btn" id="hpGo" type="submit" data-busy="Sending">Send message</button></form><p class="say" id="hpOk" role="status"></p></section>
-    <section class="bx" id="next"><h2>How it works</h2><ol class="li2"><li><b>1</b><span>Pay once on the secure Razorpay page</span></li><li><b>2</b><span>Come back to this page and add one e-mail address for each licence</span></li><li><b>3</b><span>Each person gets an invite and chooses their own password</span></li><li><b>4</b><span>They sign in to the app on Windows or Mac, with Lifetime already on</span></li></ol></section>
+    <section class="bx" id="next"><h2>How it works</h2><ol class="li2"><li><b>1</b><span>Pay once on the secure Razorpay page</span></li><li><b>2</b><span>We confirm the payment, then you add one e-mail address for each licence here</span></li><li><b>3</b><span>Each person gets an invite and chooses their own password</span></li><li><b>4</b><span>They sign in to the app on Windows or Mac, with Lifetime already on</span></li></ol></section>
   </div>
 </main>
 <footer><a href="../get/">Download the app</a><a href="../terms.html">Terms and conditions</a><a href="../privacy.html">Privacy policy</a><a href="../refunds.html">Cancellation and refunds</a></footer>
 </div>
 <script>
 (function () {
-  var URL_ = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec', $ = function (i) { return document.getElementById(i); }, D = null, KEY = '', BACK = false, tries = 0;
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec', $ = function (i) { return document.getElementById(i); }, D = null, KEY = '', BACK = false, SENT = false, PAYID = '', tries = 0;
   var hash = location.hash.slice(1), keep = function (k) { try { if (k) sessionStorage.setItem('som_quote', k); return sessionStorage.getItem('som_quote') || ''; } catch (e) { return ''; } };
   if (/^[0-9a-f]{64}$/.test(hash)) KEY = hash; else if (!hash) KEY = keep();
   if (KEY) keep(KEY);
-  if (/razorpay_/.test(location.search)) BACK = true;
+  if (/[?&]paid=1/.test(location.search)) { SENT = true; PAYID = (/razorpay_payment_id=(pay_\w+)/.exec(location.search) || [])[1] || ''; } else if (/razorpay_/.test(location.search)) BACK = true;
   if (location.search && history.replaceState) history.replaceState(null, '', location.pathname + (KEY ? '#' + KEY : ''));
   window.addEventListener('hashchange', function () { location.reload(); });
   function rs(x) { return '\u20b9' + Math.round(x).toLocaleString('en-IN'); }
@@ -129,13 +129,13 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
   function show(r) {
     D = r; var paid = r.state === 'paid', full = r.n * r.price, off = full - r.total, left = r.n - r.team.length, who = r.org || r.name;
     $('wait').hidden = true; $('none').hidden = true; $('main').hidden = false; document.title = (paid ? 'Your licences' : 'Quotation ' + r.id) + ' - Safe Offload Manager';
-    $('h1').textContent = paid ? (left ? 'Payment received. Now add your team' : 'Your team is ready') : 'Quotation for ' + who;
-    $('sub').textContent = paid ? (left ? 'Thank you, ' + r.name.split(' ')[0] + '. Your invoice is in your e-mail.' : 'Everybody on your team has Lifetime.') : r.state === 'over' ? 'This price is no longer valid. Ask for a change and we send you a new one.' : r.state === 'check' ? 'We are checking a payment for this quotation. Please do not pay again. We will contact you.' : r.state === 'change' ? 'We have your change request and will send you a new quotation. This is the price until then.' : 'Every Pro feature for ' + (r.n === 1 ? 'one person' : r.n + ' people') + ', paid once.';
-    $('no').textContent = paid ? r.inv : r.id; $('till').textContent = paid ? 'Paid on ' + day(r.paid) : (r.state === 'over' ? 'Ended on ' : 'Valid until ') + day(r.till);
+    $('h1').textContent = r.state === 'check' ? 'Thank you. We are checking your payment' : paid ? (left ? 'Payment received. Now add your team' : 'Your team is ready') : 'Quotation for ' + who;
+    $('sub').textContent = paid ? (left ? 'Thank you, ' + r.name.split(' ')[0] + '. Your invoice is in your e-mail.' : 'Everybody on your team has Lifetime.') : r.state === 'over' ? 'This price is no longer valid. Ask for a change and we send you a new one.' : r.state === 'check' ? 'This is done by a person, so it can take a few hours. Please do not pay again. We e-mail you the invoice and how to add your team.' : r.state === 'change' ? 'We have your change request and will send you a new quotation. This is the price until then.' : 'Every Pro feature for ' + (r.n === 1 ? 'one person' : r.n + ' people') + ', paid once.';
+    $('no').textContent = paid ? r.inv : r.id; $('till').textContent = r.state === 'check' ? '' : paid ? 'Paid on ' + day(r.paid) : (r.state === 'over' ? 'Ended on ' : 'Valid until ') + day(r.till);
     $('lines').textContent = ''; line(pl(r.n, 'Lifetime licence'), rs(full), '', rs(r.price) + ' each'); if (off > 0) line(r.d + '% discount', '\u2212' + rs(off), 'g'); line(paid ? 'Paid' : 'You pay once', rs(r.total), 't');
     $('nums').textContent = ''; [off > 0 ? [rs(off), paid ? 'you saved' : 'you save'] : ['No renewals', 'one payment'], [rs(r.total / r.n), 'for each licence'], [rs(r.total / r.n / r.pcs), 'per computer, up to ' + r.n * r.pcs]].forEach(function (x) { var d = el('div'), b = el('b', '', x[0]); d.appendChild(b); d.appendChild(el('span', '', x[1])); $('nums').appendChild(d); });
     $('pay').hidden = paid || r.state === 'over' || r.state === 'check'; $('chB').hidden = paid || r.state === 'check'; if ($('chB').hidden) $('ch').hidden = true;
-    $('pdf').textContent = paid ? 'Download invoice' : 'Download PDF'; $('small').textContent = r.small || ''; $('small').hidden = !r.small; $('next').hidden = paid; $('chN').max = r.most; if (!$('chN').value) $('chN').value = r.n;
+    $('pdf').textContent = paid ? 'Download invoice' : 'Download PDF'; $('small').textContent = r.small || ''; $('small').hidden = !r.small; $('next').hidden = paid || r.state === 'check'; $('chN').max = r.most; if (!$('chN').value) $('chN').value = r.n;
     $('team').hidden = !paid;
     if (paid) {
       $('team').classList.toggle('good', !left); $('tmT').textContent = left ? 'Add your team' : 'Everybody is added'; $('tmP').textContent = r.team.length + ' of ' + pl(r.n, 'licence') + ' used' + (left ? '. Each person gets an invite by e-mail.' : '. They can download the app and sign in.');
@@ -149,7 +149,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
       show(r); if (BACK && r.state !== 'paid') $('goE').textContent = 'The payment has not reached us yet. If you paid, do not pay again. Open this page again in a few minutes.';
     }, function (m, s) { if (s === 'gone') none('This quotation is not available any more', 'Ask us for a new one.'); else if (s === 'wait') none('Your quotation is being prepared', 'We e-mail you as soon as it is ready.'); else if (!again) load(true); else none('We could not open your quotation', m); });
   }
-  if (KEY) load(); else none();
+  function sent(again) { $('wait').textContent = 'Sending your payment to us'; ask({action: 'quote_sent', payment: PAYID}, show, function (m, s) { if (s === 'net' && !again) sent(true); else none('Thank you for your payment', 'We are checking it and will e-mail you. Please do not pay again.'); }); }
+  if (KEY && SENT) sent(); else if (KEY) load(); else if (SENT) none('Thank you for your payment', 'We are checking it and will e-mail you your invoice. Please do not pay again.'); else none();
   $('go').onclick = function () { $('goE').textContent = ''; ask({action: 'quote_accept'}, function (r) { if (r.pay && /^https:\/\/(rzp\.io|([a-z0-9-]+\.)*razorpay\.com)\//i.test(r.pay)) location.href = r.pay; else if (r.state) show(r); }, function (m, s) { $('goE').textContent = m; if (s === 'over') load(); }, $('go')); };
   $('pdf').onclick = function () {
     $('pdfE').textContent = '';
