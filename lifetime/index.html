@@ -75,8 +75,15 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 .er{color:#F0787C;font-size:14px;line-height:20px}.er:not(:empty){margin-top:4px}#all:not(:empty){margin:16px 0 0}
 .form .btn{border:0;font:inherit;font-weight:500;cursor:pointer;margin-top:20px}.fine{color:var(--muted);font-size:13px;line-height:20px;margin-top:12px}.fine a,.er a,.ok a{color:inherit}
 .er.all:empty{display:none}.hp{position:absolute;left:-9999px}.ok p{color:var(--text2)}.ok dl{margin:20px 0 0}.ok dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:20px}.ok dt{color:var(--muted)}.ok dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.mo{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.mo .hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}.mo h2{font-size:24px;line-height:32px}.mo .hd2 p{color:var(--text2);margin-top:4px}
+.mo .btn{width:auto;min-height:44px;margin:0;padding:0 20px;background:none;color:var(--text);border:1px solid rgba(230,230,232,.24)}
+.mo .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.mo .pl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .15s ease}.mo .pl:hover{border-color:rgba(230,230,232,.3)}
+.mo .pl b{display:block;font-size:18px;line-height:24px;font-weight:500}.mo .pl span span{display:block;color:var(--muted);font-size:14px;line-height:20px}.mo .pl em{font-style:normal;white-space:nowrap;color:var(--text2);font-size:15px}.mo .pl em strong{font-size:24px;line-height:32px;font-weight:600;color:var(--text);letter-spacing:-.02em}
+.mo .how{color:var(--text2);font-size:15px;line-height:24px;margin-top:16px}.mo .how a{color:var(--text)}.mo .how strong{font-weight:500;color:var(--text)}
 [hidden]{display:none!important}
 @media (max-width:900px){.lt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:32px}.lt .form{grid-column:1;grid-row:auto;margin-top:24px}.lt h1{font-size:36px;line-height:40px}}
+@media (max-width:760px){.mo{margin-top:24px;padding-top:32px}.mo .two{grid-template-columns:minmax(0,1fr);gap:12px}.mo .pl{padding:16px}.mo .hd2 .btn{width:100%}}
 @media (max-width:480px){.lt .form{padding:16px}}
 </style></head><body><div class="w">
 <div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
@@ -113,6 +120,11 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
     <ul><li>Every Pro feature</li><li>Every 1.x update</li><li>Windows and Mac</li><li>A separate login for each person</li></ul>
   </div>
 </main>
+<section class="mo" aria-labelledby="moT">
+  <div class="hd2"><div><h2 id="moT">Prefer to pay monthly?</h2><p>Start small and stop the renewal at any time</p></div><a class="btn" href="../plans/">Explore monthly plans</a></div>
+  <div class="two"><a class="pl" href="../plans/"><span><b>Plus</b><span>For one freelancer</span></span><em><strong>&#8377;149</strong> / month</em></a><a class="pl" href="../plans/"><span><b>Pro</b><span>For daily professionals and studios</span></span><em><strong>&#8377;349</strong> / month</em></a></div>
+  <p class="how">Monthly plans are bought inside the app. <a href="../get/">Download it</a> on your PC or Mac, log in and open <strong>Plan</strong>.</p>
+</section>
 <footer><a href="../get/">Download the app</a><a href="../terms.html">Terms and conditions</a><a href="../privacy.html">Privacy policy</a><a href="../refunds.html">Cancellation and refunds</a></footer>
 </div>
 <script>
