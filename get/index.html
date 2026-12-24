@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Vi97YoEhV+Js7YSMVQjdWOHtbYhq11ja2fyI/01Gkk=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-txHqe/sc5IlMh5MMAq4T08YEjFQr3pYfCCQND1cqIoI=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
 <style>
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -56,21 +56,57 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 @media (max-width:760px){.safe{margin-top:40px}.safe dl{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.safe dl{grid-template-columns:1fr}.safe dl div{padding-bottom:16px}}
 @media (max-width:560px){.dl{grid-template-columns:1fr}.view dd{font-size:14px}}
+.hero{grid-template-columns:minmax(0,1fr) 516px;gap:40px;padding:40px 0 48px}
+.hero h1{font-size:44px;line-height:48px}
+/* the app's own windows, one behind the other. --i is the place in the stack, 0 is in front */
+.stack{--dx:36px;--dy:32px;--h:292px;position:relative;height:calc(var(--h) + 4*var(--dy));-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent 101%);mask-image:linear-gradient(90deg,#000 76%,transparent 101%)}
+.sc{position:absolute;left:0;top:calc(4*var(--dy));width:calc(100% - 4*var(--dx));height:var(--h);transform:translate(calc(var(--i)*var(--dx)),calc(var(--i)*-1*var(--dy)));z-index:calc(5 - var(--i));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.28);overflow:hidden;cursor:pointer;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s ease}
+.sc.out{transform:translate(-20px,16px);opacity:0;z-index:6}.sc.jump{transition:none;opacity:0}
+.sc .bar i{transform-origin:left}.sc.f .bar i{animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes fill{from{transform:scaleX(.2)}}
+@media (prefers-reduced-motion:reduce){.sc.f .bar i{animation:none}}
+.sc.f{border-color:rgba(230,230,232,.18)}
+.sc h3{font-size:15px;line-height:20px}
+.sc h3 button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:32px;padding:0 20px;border:0;background:none;color:var(--text2);font:inherit;text-align:left;cursor:inherit;white-space:nowrap}
+.sc h3 button{opacity:calc(1 - var(--i)*.14)}.sc:hover h3 button{opacity:1}.sc:hover h3 button,.sc.f h3 button{color:var(--text)}.sc.f h3 button{height:52px;padding-top:4px;font-size:16px}
+.sc h3 button:focus-visible{outline-offset:-4px}
+.sc h3 i{font-style:normal;font-weight:400;font-size:13px;color:var(--ok)}.sc:not(.f) h3 i{display:none}
+.sc .b{padding:0 20px;opacity:0;transition:opacity .2s ease;font-size:14px;line-height:20px}.sc.f .b{opacity:1}
+.sc .k{color:var(--muted);font-size:13px;line-height:16px;margin-bottom:8px}
+.sc .in{display:flex;align-items:center;height:36px;padding:0 12px;border:1px solid rgba(230,230,232,.18);border-radius:8px;font:13px/20px var(--mono);color:var(--text);margin-bottom:12px}.sc .in span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .d{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-radius:8px;background:var(--panel2);margin-bottom:4px;white-space:nowrap}.sc .d s{text-decoration:none;color:var(--muted);font:12px/16px var(--mono)}.sc .d em{font-style:normal;margin-left:auto;color:var(--muted);font-size:13px}
+.sc .go{display:flex;align-items:center;justify-content:center;height:36px;margin-top:12px;border-radius:8px;background:var(--accent);color:var(--on);font-weight:500}
+.sc .bar{margin:4px 0 8px}.sc .r{display:flex;justify-content:space-between;gap:12px;height:36px;align-items:center;border-top:1px solid var(--line);color:var(--text2);white-space:nowrap}.sc .r span:last-child{color:var(--muted);font-size:13px}.sc .r .ok{color:var(--ok)!important}.sc .r .ac{color:var(--accent)!important}
+.sc .ends{margin-bottom:12px}.sc .big{font:500 24px/32px var(--mono);font-variant-numeric:tabular-nums;margin-bottom:4px}.sc .p{color:var(--text2);margin-bottom:16px}
+.sc .day{display:grid;grid-template-columns:7fr 16fr 1fr;height:32px;border-radius:8px;overflow:hidden;background:var(--panel2);margin-bottom:8px}.sc .day u{background:var(--accent)}
+.sc .hrs{display:flex;justify-content:space-between;font:12px/16px var(--mono);color:var(--muted);margin-bottom:12px}
+@media (max-width:1007px){.hero{grid-template-columns:1fr;gap:32px}.hero .stack{max-width:560px}}
+@media (max-width:760px){.hero{padding:32px 0}.hero h1{font-size:36px;line-height:40px}.stack{--dx:12px;-webkit-mask-image:linear-gradient(90deg,#000 87%,transparent 103%);mask-image:linear-gradient(90deg,#000 87%,transparent 103%)}.sc h3 button,.sc .b{padding-left:16px;padding-right:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="w">
 <div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
 
 <div class="hero">
   <div>
-    <h1>Copy big shared folders without starting over</h1>
-    <p class="sub">Paste a Dropbox, Google Drive or OneDrive folder link and it saves everything to your computer. If the internet or power goes, it carries on from the same point.</p>
-    <p class="trial">Free for 14 days, no card needed</p>
+    <h1>Download huge folders, hassle-free</h1>
+    <p class="sub">Paste a Google Drive, Dropbox or OneDrive link, choose where to save and walk away. If the internet or power goes, it carries on from the same point.</p>
   </div>
-  <div class="view" role="img" aria-label="Example from the app: a folder called Project files, 60.8 percent downloaded, 14 of 24 files done">
-    <div class="top"><b>Project files</b><span class="st">Downloading</span></div>
-    <div class="bar"><i></i></div>
-    <div class="ends"><span>60.8%</span><span>65.3 GB of 108 GB</span></div>
-    <dl><div><dt>Files done</dt><dd>14 of 24</dd></div><div><dt>Speed</dt><dd>12.4 MB/s</dd></div><div><dt>Time left</dt><dd>58 min</dd></div></dl>
+  <div class="stack" id="stack" role="group" aria-label="Screens from the app">
+    <article class="sc f" style="--i:0"><h3><button type="button">New download</button></h3><div class="b">
+      <div class="k">Folder or file link</div><div class="in"><span>drive.google.com/drive/folders/1ProjectFiles</span></div>
+      <div class="k">Save to</div><div class="d"><s>1</s>D:\Projects<em>64 GB free</em></div><div class="d"><s>2</s>E:\Backup<em>1.8 TB free</em></div>
+      <div class="go">Start downloading</div></div></article>
+    <article class="sc" style="--i:1"><h3><button type="button">Downloading<i>12.4 MB/s</i></button></h3><div class="b"><div class="k">Project files</div>
+      <div class="bar"><i></i></div><div class="ends"><span>60.8%</span><span>65.3 GB of 108 GB</span></div>
+      <div class="r"><span>Camera A</span><span class="ok">Done</span></div><div class="r"><span>Camera B</span><span class="ac">Downloading</span></div><div class="r"><span>Audio</span><span>Waiting</span></div><div class="r"><span>Files done</span><span>14 of 24</span></div></div></article>
+    <article class="sc" style="--i:2"><h3><button type="button">Phone link<i>Connected</i></button></h3><div class="b">
+      <p class="p">Control the computer from your phone, wherever you are.</p>
+      <div class="r"><span>Send a link to download</span></div><div class="r"><span>Pause and resume</span></div><div class="r"><span>Watch every file</span></div></div></article>
+    <article class="sc" style="--i:3"><h3><button type="button">Night schedule<i>On</i></button></h3><div class="b">
+      <div class="big">23:00 to 07:00</div><p class="p">Downloads run while you sleep, so the internet stays free for work.</p>
+      <div class="day"><u></u><span></span><u></u></div><div class="hrs"><span>00:00</span><span>12:00</span><span>24:00</span></div></div></article>
+    <article class="sc" style="--i:4"><h3><button type="button">Delivery report<i>Complete</i></button></h3><div class="b">
+      <div class="big">24 of 24 files</div><p class="p">Proof that every file arrived.</p>
+      <div class="r"><span>Total size</span><span>108 GB</span></div><div class="r"><span>Missing files</span><span>0</span></div><div class="r"><span>Checksums</span><span class="ok">Saved</span></div></div></article>
   </div>
 </div>
 
@@ -183,6 +219,22 @@ function fill(row, sfx, os) {
   a.href = ver === GH[sfx] ? 'https://github.com/safeoffloadmanager/safeoffloadmanager.github.io/releases/download/v' + ver + '/' + (sfx === 'W' ? 'SafeOffloadManager-Windows.zip' : 'SafeOffloadManager-mac.zip') : 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); if (sfx === 'W' && ver !== GH.W) $('w1').textContent = 'Open SafeOffloadManager-Setup.exe from your Downloads.'; a.textContent = 'Download ' + ver + ' for ' + os;
   a.onclick = function () { setTimeout(function () { a.setAttribute('data-busy', 'Starting your download…'); a.classList.add('busy'); }, 0); setTimeout(function () { a.classList.remove('busy'); }, 5000); };
 }
+(function () {                                  // the cards take turns by themselves; pointing at them pauses it, pressing one brings it forward and stops it
+  var box = document.getElementById('stack'), c = [].slice.call(box.querySelectorAll('.sc')), n = c.length, front = 0, hold = false, seen = true, busy = false, timer = 0;
+  function show(k) { front = k; c.forEach(function (e, j) { var i = (j - k + n) % n; e.style.setProperty('--i', i); e.classList.toggle('f', !i); e.querySelector('.b').setAttribute('aria-hidden', i ? 'true' : 'false'); e.querySelector('button').setAttribute('aria-pressed', i ? 'false' : 'true'); }); }
+  function next() {                             // the front card slips away and comes back as the last one
+    if (busy) return; busy = true;
+    var e = c[front]; e.classList.add('out');
+    setTimeout(function () { e.classList.add('jump'); e.classList.remove('out'); show((front + 1) % n); void e.offsetWidth; e.classList.remove('jump'); busy = false; }, 300);
+  }
+  c.forEach(function (e, j) { e.onclick = function () { clearInterval(timer); if (busy) return; if (j === front) next(); else show(j); }; });
+  show(0);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold = true; });
+  box.addEventListener('pointerleave', function () { hold = false; });
+  if (window.IntersectionObserver) new IntersectionObserver(function (x) { seen = x[x.length - 1].isIntersecting; }, { threshold: .3 }).observe(box);
+  timer = setInterval(function () { if (!hold && seen && !document.hidden && !box.querySelector(':focus-visible')) next(); }, 3600);
+})();
 window.__som = function (r) {
   try {
     var get = function (n) { var c = r.table.rows[n] ? r.table.rows[n].c : [], v = function (i) { return c && c[i] && c[i].v != null ? String(c[i].v).trim() : ''; }; return {ver: v(0), link: v(1), sha: v(2), notes: v(3)}; };
