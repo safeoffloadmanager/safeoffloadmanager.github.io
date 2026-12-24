@@ -188,8 +188,9 @@ function fill(row, sfx, os) {
   var a = $('dl' + sfx), ver = row.ver, m = row.link.match(/\/d\/([\w-]{10,})/) || row.link.match(/[?&]id=([\w-]{10,})/);
   $('fp' + sfx).textContent = row.sha || 'Not listed';
   a.classList.remove('busy');
-  if (!ver || !m) { a.textContent = 'Not published yet'; return; }
-  a.href = 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); a.textContent = 'Download ' + ver + ' for ' + os;
+  var own = row.link.indexOf('https://github.com/safeoffloadmanager/safeoffloadmanager.github.io/releases/download/') === 0;      // our own GitHub release: the link is the file itself
+  if (!ver || (!m && !own)) { a.textContent = 'Not published yet'; return; }
+  a.href = own ? row.link : 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); a.textContent = 'Download ' + ver + ' for ' + os;
   a.onclick = function () { setTimeout(function () { a.setAttribute('data-busy', 'Starting your download…'); a.classList.add('busy'); }, 0); setTimeout(function () { a.classList.remove('busy'); }, 5000); };
 }
 window.__som = function (r) {
