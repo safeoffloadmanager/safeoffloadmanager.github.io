@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Your quotation - Safe Offload Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-osL81vQEPKgbDs0BXKknHoe53QhATaG7LuO7TVslFhU='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Your private quotation page."><meta property="og:title" content="Your Safe Offload Manager quotation"><meta property="og:description" content="See your quotation, pay, or ask for a change."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+
+:root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1008px;margin:0 auto;padding:24px 24px 48px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3,b{font-weight:500}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:500}.brand svg{color:var(--accent);flex:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0 40px}
+h1{font-size:40px;line-height:44px;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--text2);margin-top:16px;max-width:46ch}
+.trial{margin-top:12px;font-weight:500}
+/* the app's own download card, with the sample every new user sees after Skip for now */
+.view{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.view .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.view .st{color:var(--ok);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:60.8%;background:var(--accent);border-radius:4px}
+.ends,.view dd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--text2)}
+.view dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.view dt{color:var(--muted);font-size:13px;line-height:16px}.view dd{margin:4px 0 0;font-size:16px;line-height:24px;white-space:nowrap}
+/* downloads: the button is the last thing in each card, so both always share one line */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.os{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.os h2{display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px}.os h2 svg{color:var(--text2);flex:none}
+.os p{color:var(--text2);font-size:15px;margin:4px 0 20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:auto;padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:500;text-decoration:none;text-align:center;transition:opacity .15s ease}
+@keyframes spin{to{transform:rotate(1turn)}}.btn.busy{opacity:1!important;font-size:0!important;cursor:progress;pointer-events:none}.btn.busy::before{content:"";display:inline-block;width:16px;height:16px;box-sizing:border-box;vertical-align:middle;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}.btn.busy::after{content:attr(data-busy);font-size:15px;margin-left:10px;vertical-align:middle}@media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2.4s}}
+.btn:hover{opacity:.9}.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.under{color:var(--muted);font-size:14px;line-height:20px;margin-top:16px;display:grid;gap:4px}
+.under b{color:var(--text2)}
+.phone{display:none;background:var(--panel2);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+.sec h2{font-size:20px;line-height:28px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;margin-bottom:16px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--panel2)}
+.tabs button{min-height:32px;padding:4px 16px;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.tabs button.on{background:var(--bg);color:var(--text)}
+ol.s{list-style:none;counter-reset:n}
+ol.s>li{counter-increment:n;position:relative;padding:16px 0 16px 32px;border-top:1px solid var(--line)}
+ol.s>li:before{content:counter(n);position:absolute;left:0;top:16px;color:var(--muted);font-family:var(--mono)}
+ol.s b{display:block}ol.s span,ol.s ul{color:var(--text2);font-size:15px}ol.s ul{padding-left:20px;margin-top:4px}
+.note{color:var(--muted);font-size:14px;line-height:20px;padding-top:16px;border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:56px}
+.safe{margin-top:56px}.safe .in{color:var(--text2);margin-top:4px}.safe dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:16px 0 0}.safe dl div{border-top:1px solid var(--line);padding:16px 0 24px}.safe dt{font-weight:500}.safe dd{margin:4px 0 0;color:var(--text2);font-size:15px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:16px 0}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;color:var(--muted);transition:transform .15s ease}details[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--text2);font-size:15px;padding:0 32px 16px 0}
+.fp{padding-bottom:16px;font-size:14px;line-height:20px;color:var(--text2)}.fp code{display:block;font:13px/20px var(--mono);word-break:break-all;color:var(--muted)}.fp div+div{margin-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.beta{color:var(--muted);font-size:14px;margin-top:16px}.beta:empty{display:none}.bad{color:var(--bad)}
+@media (max-width:760px){.w{padding:16px 16px 40px}.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 24px}h1{font-size:32px;line-height:36px}.cols,.faq{grid-template-columns:1fr;gap:40px;margin-top:40px}.faq{gap:16px}footer{margin-top:40px}footer a{padding:8px 0}.tabs button{min-height:40px}}
+@media (max-width:760px){.safe{margin-top:40px}.safe dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.safe dl{grid-template-columns:1fr}.safe dl div{padding-bottom:16px}}
+@media (max-width:560px){.dl{grid-template-columns:1fr}.view dd{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+.qt{max-width:720px;margin:0 auto;padding:40px 0 0}.qt h1{font-size:36px;line-height:40px}.qt .sub{margin-top:12px}
+.bx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:24px}.bx h2{font-size:20px;line-height:28px}.bx h2+p{margin-top:4px}.bx p{color:var(--text2);font-size:15px;line-height:24px}
+.top2{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;color:var(--muted);font-size:14px;line-height:20px;margin-bottom:12px}
+.ln{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}.ln small{display:block;color:var(--muted);font-size:14px;line-height:20px}.ln.g{color:#6cc495}.ln.t{font-size:24px;line-height:32px;font-weight:600}.ln span:last-child{white-space:nowrap}
+.nm3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 24px}.nm3 div{background:var(--panel2);border-radius:8px;padding:12px 16px;color:var(--text2);font-size:14px;line-height:20px}.nm3 b{display:block;color:var(--text);font-size:18px;line-height:24px;font-weight:500}
+.qt .btn{border:0;font:inherit;font-weight:500;cursor:pointer;margin:0}.qt .btn.o{background:none;color:var(--text);border:1px solid rgba(230,230,232,.24)}.two2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:16px}.two2 .btn{padding:0 8px}
+.fine{color:var(--muted)!important;font-size:13px!important;line-height:20px!important;margin-top:12px}
+.li2{list-style:none;margin:16px 0 0;padding:0}.li2 li{padding:12px 0;border-top:1px solid var(--line);color:var(--text2);font-size:15px;line-height:20px;display:flex;gap:16px;overflow-wrap:anywhere}.li2 li b{color:var(--muted);font:500 14px/20px var(--mono);flex:none}.li2 li span{flex:1;min-width:0}.li2 li em{font-style:normal;color:#6cc495;font-size:14px;white-space:nowrap}
+.fl label{display:block;font-size:14px;line-height:20px;font-weight:500;margin:16px 0 4px}.fl label i{font-style:normal;font-weight:400;color:var(--muted)}.fl input,.fl textarea{display:block;width:100%;height:44px;padding:0 12px;border:1px solid rgba(230,230,232,.22);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:16px;color-scheme:dark}.fl textarea{height:104px;padding:10px 12px;line-height:24px;resize:vertical}
+.fl :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:1px}.fl [aria-invalid=true]{border-color:#F0787C}.fl .btn{margin-top:20px}.mb input{margin-top:8px}.add{border:0;background:none;padding:8px 0;margin-top:4px;color:var(--text);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.er{color:#F0787C;font-size:14px;line-height:20px}.er:not(:empty){margin-top:12px}.say:not(:empty){margin-top:12px}.wt{padding:64px 0;text-align:center;color:var(--muted)}
+.good{border-color:rgba(108,196,149,.4)}
+@media (max-width:480px){.qt{padding-top:24px}.qt h1{font-size:28px;line-height:32px}.bx{padding:16px}.nm3{grid-template-columns:minmax(0,1fr)}.two2{grid-auto-flow:row}.nm3 div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}.nm3{gap:8px}}
+</style></head><body><div class="w">
+<div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
+<main class="qt">
+  <div id="wait" class="wt" role="status">Opening your quotation</div>
+  <div id="none" hidden tabindex="-1"><h1 id="noneT">This link does not open a quotation</h1><p class="sub" id="noneP">Open the link from our message again, and make sure it is complete.</p><p style="margin-top:24px"><a class="btn o" href="../lifetime/">Ask for a new quote</a></p></div>
+  <div id="main" hidden>
+    <h1 id="h1" tabindex="-1"></h1><p class="sub" id="sub"></p>
+    <section class="bx" id="team" hidden>
+      <h2 id="tmT"></h2><p id="tmP"></p>
+      <ol class="li2" id="tmL"></ol>
+      <form class="fl" id="tmF" novalidate><label for="e0" id="tmQ">E-mail addresses</label><div class="mb" id="boxes"></div><button class="add" type="button" id="more">Add another person</button><div class="er" id="tmE" role="alert"></div><button class="btn" id="tmGo" type="submit" data-busy="Sending invites">Send invites</button><p class="fine">You can add some people now and the rest later on this page. A licence cannot be moved to another address here, so check the spelling.</p></form>
+    </section>
+    <section class="bx" id="price">
+      <div class="top2"><span id="no"></span><span id="till"></span></div>
+      <div id="lines"></div><div class="nm3" id="nums"></div>
+      <div id="pay"><button class="btn" id="go" type="button" data-busy="Opening the payment page">Accept and pay</button><div class="er" id="goE" role="alert"></div><p class="fine" id="payP">You pay on a secure Razorpay page. One payment, no renewals. By paying you accept our <a href="../terms.html">terms</a> and <a href="../refunds.html">refund policy</a>.</p></div>
+      <div class="two2"><button class="btn o" id="pdf" type="button" data-busy="Making the PDF">Download PDF</button><button class="btn o" id="chB" type="button" aria-expanded="false">Ask for a change</button><button class="btn o" id="hpB" type="button" aria-expanded="false">Get help</button></div>
+      <div class="er" id="pdfE" role="alert"></div>
+      <p class="fine" id="small"></p>
+    </section>
+    <section class="bx" id="ch" hidden><h2>Ask for a change</h2><p>We send you a new quotation.</p><form class="fl" id="chF" novalidate><label for="chN">Licences you want <i>(one for each person)</i></label><input id="chN" type="number" inputmode="numeric" min="1"><label for="chM">What else should change? <i>(optional)</i></label><textarea id="chM" maxlength="600"></textarea><div class="er" id="chE" role="alert"></div><button class="btn" id="chGo" type="submit" data-busy="Sending">Send request</button></form><p class="say" id="chOk" role="status"></p></section>
+    <section class="bx" id="hp" hidden><h2>Get help</h2><p id="hpP">Write what you need. We answer by e-mail within 24 hours.</p><form class="fl" id="hpF" novalidate><label for="hpM">Your message</label><textarea id="hpM" maxlength="1500"></textarea><div class="er" id="hpE" role="alert"></div><button class="btn" id="hpGo" type="submit" data-busy="Sending">Send message</button></form><p class="say" id="hpOk" role="status"></p></section>
+    <section class="bx" id="next"><h2>How it works</h2><ol class="li2"><li><b>1</b><span>Pay once on the secure Razorpay page</span></li><li><b>2</b><span>Come back to this page and add one e-mail address for each licence</span></li><li><b>3</b><span>Each person gets an invite and chooses their own password</span></li><li><b>4</b><span>They sign in to the app on Windows or Mac, with Lifetime already on</span></li></ol></section>
+  </div>
+</main>
+<footer><a href="../get/">Download the app</a><a href="../terms.html">Terms and conditions</a><a href="../privacy.html">Privacy policy</a><a href="../refunds.html">Cancellation and refunds</a></footer>
+</div>
+<script>
+(function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec', $ = function (i) { return document.getElementById(i); }, D = null, KEY = '', BACK = false, tries = 0;
+  var hash = location.hash.slice(1), keep = function (k) { try { if (k) sessionStorage.setItem('som_quote', k); return sessionStorage.getItem('som_quote') || ''; } catch (e) { return ''; } };
+  if (/^[0-9a-f]{64}$/.test(hash)) KEY = hash; else if (!hash) KEY = keep();
+  if (KEY) keep(KEY);
+  if (/razorpay_/.test(location.search)) BACK = true;
+  if (location.search && history.replaceState) history.replaceState(null, '', location.pathname + (KEY ? '#' + KEY : ''));
+  window.addEventListener('hashchange', function () { location.reload(); });
+  function rs(x) { return '\u20b9' + Math.round(x).toLocaleString('en-IN'); }
+  function pl(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function day(t) { return new Date(t).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'}); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function ask(o, ok, no, b) {
+    if (b) { if (b.classList.contains('busy')) return; b.classList.add('busy'); b.setAttribute('aria-busy', 'true'); }
+    var stop = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (stop) stop.abort(); }, 60000), end = function () { clearTimeout(t); if (b) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); } };
+    o.key = KEY;
+    fetch(URL_, {method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, body: new URLSearchParams(o)}).then(function (r) { return r.json(); }).then(function (r) { end(); if (r && r.status === 'ok') ok(r); else no((r && r.message) || 'That did not work. Please try again.', (r && r.status) || ''); }, function () { end(); no('We could not reach the server. Check your internet and try again.', 'net'); });
+  }
+  function none(t, p) { $('wait').hidden = true; $('main').hidden = true; if (t) $('noneT').textContent = t; if (p) $('noneP').textContent = p; $('none').hidden = false; }
+  function line(a, b, c, small) { var l = el('div', 'ln' + (c ? ' ' + c : '')), s = el('span', '', a); if (small) s.appendChild(el('small', '', small)); l.appendChild(s); l.appendChild(el('span', '', b)); $('lines').appendChild(l); }
+  function box(v, focus) { var i = el('input'), n = $('boxes').children.length; i.type = 'email'; i.id = 'e' + n; i.maxLength = 120; i.autocomplete = 'off'; i.placeholder = 'name@company.com'; i.setAttribute('aria-label', 'E-mail address ' + (n + 1)); i.value = v || ''; $('boxes').appendChild(i); if (focus) i.focus(); return i; }
+  function room() { return D.n - D.team.length; }
+  function moreBtn() { $('more').hidden = $('boxes').children.length >= room(); }
+  function show(r) {
+    D = r; var paid = r.state === 'paid', full = r.n * r.price, off = full - r.total, left = r.n - r.team.length, who = r.org || r.name;
+    $('wait').hidden = true; $('none').hidden = true; $('main').hidden = false; document.title = (paid ? 'Your licences' : 'Quotation ' + r.id) + ' - Safe Offload Manager';
+    $('h1').textContent = paid ? (left ? 'Payment received. Now add your team' : 'Your team is ready') : 'Quotation for ' + who;
+    $('sub').textContent = paid ? (left ? 'Thank you, ' + r.name.split(' ')[0] + '. Your invoice is in your e-mail.' : 'Everybody on your team has Lifetime.') : r.state === 'over' ? 'This price is no longer valid. Ask for a change and we send you a new one.' : r.state === 'check' ? 'We are checking a payment for this quotation. Please do not pay again. We will contact you.' : r.state === 'change' ? 'We have your change request and will send you a new quotation. This is the price until then.' : 'Every Pro feature for ' + (r.n === 1 ? 'one person' : r.n + ' people') + ', paid once.';
+    $('no').textContent = paid ? r.inv : r.id; $('till').textContent = paid ? 'Paid on ' + day(r.paid) : (r.state === 'over' ? 'Ended on ' : 'Valid until ') + day(r.till);
+    $('lines').textContent = ''; line(pl(r.n, 'Lifetime licence'), rs(full), '', rs(r.price) + ' each'); if (off > 0) line(r.d + '% discount', '\u2212' + rs(off), 'g'); line(paid ? 'Paid' : 'You pay once', rs(r.total), 't');
+    $('nums').textContent = ''; [off > 0 ? [rs(off), paid ? 'you saved' : 'you save'] : ['No renewals', 'one payment'], [rs(r.total / r.n), 'for each licence'], [rs(r.total / r.n / r.pcs), 'per computer, up to ' + r.n * r.pcs]].forEach(function (x) { var d = el('div'), b = el('b', '', x[0]); d.appendChild(b); d.appendChild(el('span', '', x[1])); $('nums').appendChild(d); });
+    $('pay').hidden = paid || r.state === 'over' || r.state === 'check'; $('chB').hidden = paid || r.state === 'check'; if ($('chB').hidden) $('ch').hidden = true;
+    $('pdf').textContent = paid ? 'Download invoice' : 'Download PDF'; $('small').textContent = r.small || ''; $('small').hidden = !r.small; $('next').hidden = paid; $('chN').max = r.most; if (!$('chN').value) $('chN').value = r.n;
+    $('team').hidden = !paid;
+    if (paid) {
+      $('team').classList.toggle('good', !left); $('tmT').textContent = left ? 'Add your team' : 'Everybody is added'; $('tmP').textContent = r.team.length + ' of ' + pl(r.n, 'licence') + ' used' + (left ? '. Each person gets an invite by e-mail.' : '. They can download the app and sign in.');
+      $('tmL').textContent = ''; $('tmL').hidden = !r.team.length; r.team.forEach(function (e, i) { var l = el('li'); l.appendChild(el('b', '', i + 1)); l.appendChild(el('span', '', e)); l.appendChild(el('em', '', i < r.invited ? 'Invited' : 'Invite on its way')); $('tmL').appendChild(l); });
+      $('tmF').hidden = !left; $('boxes').textContent = ''; for (var i = 0; i < Math.min(left, 5); i++) box(); moreBtn();
+    }
+  }
+  function load(again) {
+    ask({action: 'quote_view'}, function (r) {
+      if (BACK && r.state !== 'paid' && tries < 6) { tries++; $('wait').textContent = 'Checking your payment. This takes a few seconds'; $('wait').hidden = false; $('main').hidden = true; setTimeout(load, 5000); return; }
+      show(r); if (BACK && r.state !== 'paid') $('goE').textContent = 'The payment has not reached us yet. If you paid, do not pay again. Open this page again in a few minutes.';
+    }, function (m, s) { if (s === 'gone') none('This quotation is not available any more', 'Ask us for a new one.'); else if (s === 'wait') none('Your quotation is being prepared', 'We e-mail you as soon as it is ready.'); else if (!again) load(true); else none('We could not open your quotation', m); });
+  }
+  if (KEY) load(); else none();
+  $('go').onclick = function () { $('goE').textContent = ''; ask({action: 'quote_accept'}, function (r) { if (r.pay && /^https:\/\/(rzp\.io|([a-z0-9-]+\.)*razorpay\.com)\//i.test(r.pay)) location.href = r.pay; else if (r.state) show(r); }, function (m, s) { $('goE').textContent = m; if (s === 'over') load(); }, $('go')); };
+  $('pdf').onclick = function () {
+    $('pdfE').textContent = '';
+    ask({action: 'quote_pdf'}, function (r) { var s = atob(r.pdf), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); var u = URL.createObjectURL(new Blob([a], {type: 'application/pdf'})), l = el('a'); l.href = u; l.download = r.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }, function (m) { $('pdfE').textContent = m; }, $('pdf'));
+  };
+  function fold(b, s, f) { $(b).onclick = function () { var on = $(s).hidden; ['ch', 'hp'].forEach(function (x) { $(x).hidden = true; }); $('chB').setAttribute('aria-expanded', 'false'); $('hpB').setAttribute('aria-expanded', 'false'); $(s).hidden = !on; $(b).setAttribute('aria-expanded', String(on)); if (on) { if (!$(f).closest('form').hidden) $(f).focus({preventScroll: true}); $(s).scrollIntoView({block: 'center'}); } }; }
+  fold('chB', 'ch', 'chN'); fold('hpB', 'hp', 'hpM');
+  $('chF').onsubmit = function (e) { e.preventDefault(); $('chE').textContent = ''; ask({action: 'quote_change', n: $('chN').value, message: $('chM').value}, function (r) { $('chF').hidden = true; $('chOk').textContent = r.message; }, function (m) { $('chE').textContent = m; }, $('chGo')); };
+  $('hpF').onsubmit = function (e) { e.preventDefault(); $('hpE').textContent = ''; ask({action: 'quote_help', message: $('hpM').value}, function (r) { $('hpF').hidden = true; $('hpOk').textContent = 'We have your message. Your reference is ' + r.ticket + '.'; }, function (m) { $('hpE').textContent = m; }, $('hpGo')); };
+  $('more').onclick = function () { if ($('boxes').children.length < room()) box('', true); moreBtn(); };
+  $('boxes').addEventListener('paste', function (e) {                    // a whole list pasted into one box fills the boxes
+    var l = String((e.clipboardData || {getData: function () { return ''; }}).getData('text')).split(/[\s,;]+/).filter(function (x) { return x.indexOf('@') > 0; }); if (l.length < 2) return;
+    e.preventDefault(); var b = [].slice.call($('boxes').children), at = b.indexOf(e.target); l.forEach(function (x) { while (at < b.length && b[at] !== e.target && b[at].value) at++; if (at >= b.length) { if (b.length >= room()) return; b.push(box()); } b[at].value = x; at++; }); moreBtn();
+  });
+  $('tmF').onsubmit = function (e) {
+    e.preventDefault(); $('tmE').textContent = ''; var bad = null, l = [].filter.call($('boxes').children, function (i) { var v = i.value.trim(), ok = !v || /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[^\s@<>()\[\],;:"]{2,}$/.test(v); i.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = i; return v; }).map(function (i) { return i.value.trim(); });
+    if (bad) { $('tmE').textContent = 'Check this address: ' + bad.value; bad.focus(); return; }
+    if (!l.length) { $('tmE').textContent = 'Enter at least one e-mail address.'; $('e0').focus(); return; }
+    ask({action: 'quote_team', emails: l.join('\n')}, function (r) { show(r); $('h1').focus(); window.scrollTo(0, 0); }, function (m) { $('tmE').textContent = m; }, $('tmGo'));
+  };
+})();
+</script></body></html>

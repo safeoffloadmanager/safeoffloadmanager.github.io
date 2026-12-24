@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
 <title>Lifetime access for your team - Safe Offload Manager</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HbgPc1IEjfX3tROj1k10c+Wm61TjkLxTd4iame/aWFY='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:title" content="Safe Offload Manager: Lifetime access for your team"><meta property="og:description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B6hIBIAQNSoat9pusZLrWPXwnJouqifD8dKYkGZ9Rdc='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:title" content="Safe Offload Manager: Lifetime access for your team"><meta property="og:description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
@@ -99,7 +99,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
         <div class="all"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required><div class="er" id="email-e"></div></div>
         <div><label for="phone">WhatsApp <i>(optional)</i></label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+91"></div>
         <div><label for="country">Country</label><input id="country" autocomplete="country-name" maxlength="40" required><div class="er" id="country-e"></div></div>
-        <div class="all"><label for="people">How many people will use it?</label><input id="people" type="number" inputmode="numeric" min="1" max="9999" required><div class="er" id="people-e"></div></div>
+        <div class="all"><label for="people">How many people will use it?</label><input id="people" type="number" inputmode="numeric" min="1" max="500" required><div class="er" id="people-e"></div></div>
         <div><label for="win">Windows computers</label><input id="win" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
         <div><label for="mac">Mac computers</label><input id="mac" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
         <div class="er all" id="win-e"></div>
@@ -111,11 +111,11 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
       <div class="er" id="all" role="alert"></div>
       <p class="fine">We use these details only to answer you. <a href="../privacy.html">Privacy policy</a></p>
     </form>
-    <div class="ok" id="ok" hidden tabindex="-1"><h2>Request received</h2><p>Thank you. We will send your quote to <span id="okMail"></span>.</p><dl><div><dt>Reference</dt><dd id="okRef"></dd></div><div><dt>People</dt><dd id="okP"></dd></div><div><dt>Computers</dt><dd id="okC"></dd></div></dl></div>
+    <div class="ok" id="ok" hidden tabindex="-1"><h2>Request received</h2><p>Thank you. We will send your quotation to <span id="okMail"></span>. It has a private link where you can pay, ask for a change or get help.</p><dl><div><dt>Reference</dt><dd id="okRef"></dd></div><div><dt>People</dt><dd id="okP"></dd></div><div><dt>Computers</dt><dd id="okC"></dd></div></dl></div>
   </div>
   <div class="side">
     <h2>What happens next</h2>
-    <ol><li><b>1</b>We send you a quote for your team</li><li><b>2</b>You pay once, on a secure payment page</li><li><b>3</b>Everyone creates their own login in the app</li><li><b>4</b>We switch those logins to Lifetime</li></ol>
+    <ol><li><b>1</b>We e-mail you a quotation for your team</li><li><b>2</b>You pay once, on a secure Razorpay page</li><li><b>3</b>You add one e-mail address for each person</li><li><b>4</b>Everyone gets an invite, with Lifetime already on</li></ol>
     <h2>What is included</h2>
     <ul><li>Every Pro feature</li><li>Every 1.x update</li><li>Windows and Mac</li><li>A separate login for each person</li></ul>
   </div>
@@ -136,7 +136,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
     name: function () { return v('name').length < 2 ? 'Enter your name' : ''; },
     email: function () { return /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[^\s@<>()\[\],;:"]{2,}$/.test(v('email')) ? '' : 'Enter a valid e-mail address'; },
     country: function () { return v('country').length < 2 ? 'Enter your country' : ''; },
-    people: function () { return num('people') > 0 ? '' : 'Enter how many people will use it'; },
+    people: function () { return num('people') > 0 && num('people') <= 500 ? '' : 'Enter how many people will use it, from 1 to 500'; },
     win: function () { return num('win') < 0 || num('mac') < 0 ? 'Use whole numbers only' : num('win') + num('mac') < 1 ? 'Enter how many computers you have' : ''; }
   };
   Object.keys(RULES).forEach(function (i) { $(i).addEventListener('input', function () { if ($(i + '-e').textContent) mark(i, RULES[i]()); }); });
@@ -157,7 +157,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
     if ($('site').value) return;
     busy(true);
     var stop = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (stop) stop.abort(); }, 40000);
-    fetch(URL_, {method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, body: new URLSearchParams({action: 'help', name: v('name'), email: v('email'), topic: 'Question', message: text, version: 'lifetime page'})})
+    fetch(URL_, {method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, body: new URLSearchParams({action: 'quote_request', name: v('name'), email: v('email'), org: v('team'), phone: v('phone'), country: v('country'), people: num('people'), note: ['Computers: ' + pcs, num('mac') ? 'Intel Macs: ' + $('intel').value : '', v('more')].filter(Boolean).join('\n')})})
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r && r.status === 'ok') { $('okMail').textContent = v('email'); $('okRef').textContent = r.ticket; $('okP').textContent = num('people'); $('okC').textContent = pcs; $('f').hidden = true; $('ok').hidden = false; $('ok').focus(); }
