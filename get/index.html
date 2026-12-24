@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EExD9xhdzfchEdIOXBWRwwP42bvK06zbRpk7Lktd2A0=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dhgKFmOkUvDRWLpVa2ZN3tIvD2Ju75oBGg4IqkTXaX4=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
 <style>
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -51,6 +51,7 @@ details p{color:var(--text2);font-size:15px;padding:0 32px 16px 0}
 .fp{padding-bottom:16px;font-size:14px;line-height:20px;color:var(--text2)}.fp code{display:block;font:13px/20px var(--mono);word-break:break-all;color:var(--muted)}.fp div+div{margin-top:8px}
 footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
 .beta{color:var(--muted);font-size:14px;margin-top:16px}.beta:empty{display:none}.bad{color:var(--bad)}
+.phone h2{font-size:18px;line-height:24px}.phone p{color:var(--text2);margin:4px 0 16px}.phone .btn{border:0;font:inherit;font-weight:500;cursor:pointer}.phone .ph2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.phone .btn.two{background:transparent;color:var(--text);border:1px solid rgba(230,230,232,.24)}.ph-ok{color:var(--ok);font-size:14px;line-height:20px}.ph-ok:not(:empty){margin-top:12px}
 @media (max-width:760px){.w{padding:16px 16px 40px}.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 24px}h1{font-size:32px;line-height:36px}.cols,.faq{grid-template-columns:1fr;gap:40px;margin-top:40px}.faq{gap:16px}footer{margin-top:40px}footer a{padding:8px 0}.tabs button{min-height:40px}}
 @media (max-width:760px){.safe{margin-top:40px}.safe dl{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.safe dl{grid-template-columns:1fr}.safe dl div{padding-bottom:16px}}
@@ -73,7 +74,8 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
   </div>
 </div>
 
-<p class="phone" id="phone">You are on a phone. Open this page on your computer to install the app.</p>
+<section class="phone" id="phone" aria-labelledby="phT"><h2 id="phT">On your phone?</h2><p>The app runs on Windows and Mac. Send this link to yourself, then open it on your computer.</p>
+<button class="btn" id="phS" type="button">Share the link</button><div class="ph2"><a class="btn two" id="phE" href="#">E-mail it</a><button class="btn two" id="phC" type="button">Copy link</button></div><div class="ph-ok" id="phOk" role="status"></div></section>
 <div class="dl">
   <div class="os">
     <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Windows</h2>
@@ -161,7 +163,18 @@ function pick(i) {
 }
 $('tW').onclick = function () { pick('W'); }; $('tM').onclick = function () { pick('M'); };
 var ua = navigator.userAgent;
-if (/iPhone|iPad|Android/.test(ua)) $('phone').style.display = 'block'; else if (/Mac/.test(ua)) pick('M');
+if (/iPhone|iPad|Android/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1)) {
+  $('phone').style.display = 'block'; $('phone').style.padding = '16px';
+  var LINK = 'https://safeoffloadmanager.github.io/get/', SAY = 'Safe Offload Manager for Windows and Mac. Open this link on your computer:';
+  $('phE').href = 'mailto:?subject=' + encodeURIComponent('Safe Offload Manager: open on your computer') + '&body=' + encodeURIComponent(SAY + '\n' + LINK);
+  if (navigator.share) $('phS').onclick = function () { navigator.share({title: 'Safe Offload Manager', text: SAY, url: LINK}).catch(function (e) { if (!e || e.name !== 'AbortError') $('phOk').textContent = 'Sharing does not work here. Use Copy link.'; }); };
+  else $('phS').style.display = 'none';
+  $('phC').onclick = function () {
+    var done = function () { $('phOk').textContent = 'Link copied. Paste it in a message to yourself.'; };
+    var old = function () { var t = document.createElement('textarea'), ok = false; t.value = LINK; t.readOnly = true; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, LINK.length); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); if (ok) done(); else $('phOk').textContent = LINK; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LINK).then(done, old); else old();
+  };
+} else if (/Mac/.test(ua)) pick('M');
 function fill(row, sfx, os) {
   var a = $('dl' + sfx), ver = row.ver, m = row.link.match(/\/d\/([\w-]{10,})/) || row.link.match(/[?&]id=([\w-]{10,})/);
   $('fp' + sfx).textContent = row.sha || 'Not listed';
