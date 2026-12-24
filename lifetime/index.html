@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Lifetime access for your team - Safe Offload Manager</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HbgPc1IEjfX3tROj1k10c+Wm61TjkLxTd4iame/aWFY='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:title" content="Safe Offload Manager: Lifetime access for your team"><meta property="og:description" content="Pay once and keep every Pro feature. Tell us about your team and we will send you a quote."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+
+:root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1008px;margin:0 auto;padding:24px 24px 48px}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2,h3,b{font-weight:500}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:500}.brand svg{color:var(--accent);flex:none}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:48px 0 40px}
+h1{font-size:40px;line-height:44px;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--text2);margin-top:16px;max-width:46ch}
+.trial{margin-top:12px;font-weight:500}
+/* the app's own download card, with the sample every new user sees after Skip for now */
+.view{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.view .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.view .st{color:var(--ok);font-size:14px}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;margin:20px 0 8px}.bar i{display:block;height:100%;width:60.8%;background:var(--accent);border-radius:4px}
+.ends,.view dd{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--text2)}
+.view dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.view dt{color:var(--muted);font-size:13px;line-height:16px}.view dd{margin:4px 0 0;font-size:16px;line-height:24px;white-space:nowrap}
+/* downloads: the button is the last thing in each card, so both always share one line */
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.os{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.os h2{display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px}.os h2 svg{color:var(--text2);flex:none}
+.os p{color:var(--text2);font-size:15px;margin:4px 0 20px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:auto;padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--on);font-weight:500;text-decoration:none;text-align:center;transition:opacity .15s ease}
+@keyframes spin{to{transform:rotate(1turn)}}.btn.busy{opacity:1!important;font-size:0!important;cursor:progress;pointer-events:none}.btn.busy::before{content:"";display:inline-block;width:16px;height:16px;box-sizing:border-box;vertical-align:middle;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}.btn.busy::after{content:attr(data-busy);font-size:15px;margin-left:10px;vertical-align:middle}@media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2.4s}}
+.btn:hover{opacity:.9}.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.under{color:var(--muted);font-size:14px;line-height:20px;margin-top:16px;display:grid;gap:4px}
+.under b{color:var(--text2)}
+.phone{display:none;background:var(--panel2);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+.sec h2{font-size:20px;line-height:28px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;margin-bottom:16px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--panel2)}
+.tabs button{min-height:32px;padding:4px 16px;border:0;border-radius:6px;background:none;color:var(--muted);font:inherit;font-size:14px;line-height:20px;cursor:pointer}
+.tabs button.on{background:var(--bg);color:var(--text)}
+ol.s{list-style:none;counter-reset:n}
+ol.s>li{counter-increment:n;position:relative;padding:16px 0 16px 32px;border-top:1px solid var(--line)}
+ol.s>li:before{content:counter(n);position:absolute;left:0;top:16px;color:var(--muted);font-family:var(--mono)}
+ol.s b{display:block}ol.s span,ol.s ul{color:var(--text2);font-size:15px}ol.s ul{padding-left:20px;margin-top:4px}
+.note{color:var(--muted);font-size:14px;line-height:20px;padding-top:16px;border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:48px;margin-top:56px}
+.safe{margin-top:56px}.safe .in{color:var(--text2);margin-top:4px}.safe dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:16px 0 0}.safe dl div{border-top:1px solid var(--line);padding:16px 0 24px}.safe dt{font-weight:500}.safe dd{margin:4px 0 0;color:var(--text2);font-size:15px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:16px 0}
+summary::-webkit-details-marker{display:none}summary svg{flex:none;color:var(--muted);transition:transform .15s ease}details[open] summary svg{transform:rotate(180deg)}
+details p{color:var(--text2);font-size:15px;padding:0 32px 16px 0}
+.fp{padding-bottom:16px;font-size:14px;line-height:20px;color:var(--text2)}.fp code{display:block;font:13px/20px var(--mono);word-break:break-all;color:var(--muted)}.fp div+div{margin-top:8px}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:15px}
+.beta{color:var(--muted);font-size:14px;margin-top:16px}.beta:empty{display:none}.bad{color:var(--bad)}
+@media (max-width:760px){.w{padding:16px 16px 40px}.hero{grid-template-columns:1fr;gap:24px;padding:32px 0 24px}h1{font-size:32px;line-height:36px}.cols,.faq{grid-template-columns:1fr;gap:40px;margin-top:40px}.faq{gap:16px}footer{margin-top:40px}footer a{padding:8px 0}.tabs button{min-height:40px}}
+@media (max-width:760px){.safe{margin-top:40px}.safe dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.safe dl{grid-template-columns:1fr}.safe dl div{padding-bottom:16px}}
+@media (max-width:560px){.dl{grid-template-columns:1fr}.view dd{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.lt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);grid-template-rows:auto 1fr;column-gap:64px;padding:48px 0 0;align-items:start}
+.lt h1{font-size:44px;line-height:48px}
+.lt .form{grid-column:2;grid-row:1/3;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.lt .side{padding-top:32px}.side h2{font-size:18px;line-height:24px;margin-bottom:12px}.side ol,.side ul{list-style:none;padding:0;margin:0 0 32px}
+.side li{padding:12px 0;border-top:1px solid var(--line);color:var(--text2);font-size:15px;line-height:20px;display:flex;gap:16px}.side li b{color:var(--muted);font:500 14px/20px var(--mono)}
+.form h2{font-size:20px;line-height:28px;margin-bottom:16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}.f>div{min-width:0}.f .all{grid-column:1/-1}
+.f label{display:block;font-size:14px;line-height:20px;font-weight:500;margin-bottom:4px}.f label i{font-style:normal;font-weight:400;color:var(--muted)}
+.f input,.f textarea,.f select{display:block;width:100%;height:44px;padding:0 12px;border:1px solid rgba(230,230,232,.22);border-radius:8px;background:var(--panel2);color:var(--text);font:inherit;font-size:16px;color-scheme:dark}
+.f textarea{height:88px;padding:10px 12px;line-height:24px;resize:vertical}
+.f :is(input,textarea,select):focus{outline:2px solid var(--accent);outline-offset:1px}.f [aria-invalid=true]{border-color:#F0787C}
+.er{color:#F0787C;font-size:14px;line-height:20px}.er:not(:empty){margin-top:4px}#all:not(:empty){margin:16px 0 0}
+.form .btn{border:0;font:inherit;font-weight:500;cursor:pointer;margin-top:20px}.fine{color:var(--muted);font-size:13px;line-height:20px;margin-top:12px}.fine a,.er a,.ok a{color:inherit}
+.er.all:empty{display:none}.hp{position:absolute;left:-9999px}.ok p{color:var(--text2)}.ok dl{margin:20px 0 0}.ok dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:20px}.ok dt{color:var(--muted)}.ok dd{margin:0;text-align:right;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:900px){.lt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding-top:32px}.lt .form{grid-column:1;grid-row:auto;margin-top:24px}.lt h1{font-size:36px;line-height:40px}}
+@media (max-width:480px){.lt .form{padding:16px}}
+</style></head><body><div class="w">
+<div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
+<main class="lt">
+  <div><h1>Lifetime access for your team</h1>
+  <p class="sub">Pay once and keep every Pro feature, with no renewals. Tell us about your team and we will send you a quote.</p></div>
+  <div class="form">
+    <form id="f" novalidate>
+      <h2>Ask for a quote</h2>
+      <div class="f">
+        <div class="all"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="60" required><div class="er" id="name-e"></div></div>
+        <div class="all"><label for="team">Agency or company <i>(optional)</i></label><input id="team" autocomplete="organization" maxlength="80"></div>
+        <div class="all"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required><div class="er" id="email-e"></div></div>
+        <div><label for="phone">WhatsApp <i>(optional)</i></label><input id="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+91"></div>
+        <div><label for="country">Country</label><input id="country" autocomplete="country-name" maxlength="40" required><div class="er" id="country-e"></div></div>
+        <div class="all"><label for="people">How many people will use it?</label><input id="people" type="number" inputmode="numeric" min="1" max="9999" required><div class="er" id="people-e"></div></div>
+        <div><label for="win">Windows computers</label><input id="win" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
+        <div><label for="mac">Mac computers</label><input id="mac" type="number" inputmode="numeric" min="0" max="9999" placeholder="0"></div>
+        <div class="er all" id="win-e"></div>
+        <div class="all" id="intelBox" hidden><label for="intel">Are any of the Macs older Intel models?</label><select id="intel"><option>Not sure</option><option>No, all have an Apple chip</option><option>Yes, some or all</option></select></div>
+        <div class="all"><label for="more">Anything else we should know? <i>(optional)</i></label><textarea id="more" maxlength="800"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="site">Leave this empty</label><input id="site" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <button class="btn" id="go" type="submit" data-busy="Sending">Send request</button>
+      <div class="er" id="all" role="alert"></div>
+      <p class="fine">We use these details only to answer you. <a href="../privacy.html">Privacy policy</a></p>
+    </form>
+    <div class="ok" id="ok" hidden tabindex="-1"><h2>Request received</h2><p>Thank you. We will send your quote to <span id="okMail"></span>.</p><dl><div><dt>Reference</dt><dd id="okRef"></dd></div><div><dt>People</dt><dd id="okP"></dd></div><div><dt>Computers</dt><dd id="okC"></dd></div></dl></div>
+  </div>
+  <div class="side">
+    <h2>What happens next</h2>
+    <ol><li><b>1</b>We send you a quote for your team</li><li><b>2</b>You pay once, on a secure payment page</li><li><b>3</b>Everyone creates their own login in the app</li><li><b>4</b>We switch those logins to Lifetime</li></ol>
+    <h2>What is included</h2>
+    <ul><li>Every Pro feature</li><li>Every 1.x update</li><li>Windows and Mac</li><li>A separate login for each person</li></ul>
+  </div>
+</main>
+<footer><a href="../get/">Download the app</a><a href="../terms.html">Terms and conditions</a><a href="../privacy.html">Privacy policy</a><a href="../refunds.html">Cancellation and refunds</a></footer>
+</div>
+<script>
+(function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec', $ = function (i) { return document.getElementById(i); }, v = function (i) { return $(i).value.replace(/\s+/g, ' ').trim(); }, sending = false;
+  var num = function (i) { var s = $(i).value.trim(); return s === '' ? 0 : /^\d{1,4}$/.test(s) ? Number(s) : -1; };
+  function mark(i, msg) { $(i + '-e').textContent = msg || ''; $(i).setAttribute('aria-invalid', msg ? 'true' : 'false'); $(i).setAttribute('aria-describedby', i + '-e'); return !msg; }
+  var RULES = {
+    name: function () { return v('name').length < 2 ? 'Enter your name' : ''; },
+    email: function () { return /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[^\s@<>()\[\],;:"]{2,}$/.test(v('email')) ? '' : 'Enter a valid e-mail address'; },
+    country: function () { return v('country').length < 2 ? 'Enter your country' : ''; },
+    people: function () { return num('people') > 0 ? '' : 'Enter how many people will use it'; },
+    win: function () { return num('win') < 0 || num('mac') < 0 ? 'Use whole numbers only' : num('win') + num('mac') < 1 ? 'Enter how many computers you have' : ''; }
+  };
+  Object.keys(RULES).forEach(function (i) { $(i).addEventListener('input', function () { if ($(i + '-e').textContent) mark(i, RULES[i]()); }); });
+  $('mac').addEventListener('input', function () { $('intelBox').hidden = !(num('mac') > 0); if ($('win-e').textContent) mark('win', RULES.win()); });
+  function busy(on) { sending = on; $('go').classList.toggle('busy', on); $('go').setAttribute('aria-busy', on ? 'true' : 'false'); }
+  function trouble(msg, text) {
+    $('all').textContent = msg + ' ';
+    var a = document.createElement('a'); a.textContent = 'Send it by e-mail instead'; a.href = 'mailto:cdimenso00@gmail.com?subject=' + encodeURIComponent('Lifetime request') + '&body=' + encodeURIComponent(text); $('all').appendChild(a);
+  }
+  $('f').onsubmit = function (e) {
+    e.preventDefault(); if (sending) return;
+    $('all').textContent = '';
+    var bad = Object.keys(RULES).filter(function (i) { return !mark(i, RULES[i]()); });
+    if (bad.length) { $(bad[0]).focus(); return; }
+    var pcs = num('win') + ' Windows, ' + num('mac') + ' Mac';
+    var text = ['LIFETIME REQUEST', 'People: ' + num('people'), 'Computers: ' + pcs, num('mac') ? 'Intel Macs: ' + $('intel').value : '', 'Company: ' + (v('team') || '-'), 'WhatsApp: ' + (v('phone') || '-'), 'Country: ' + v('country'), v('more') ? 'Note: ' + v('more') : ''].filter(Boolean).join('\n');
+    var mine = 'Name: ' + v('name') + '\n' + text;
+    if ($('site').value) return;
+    busy(true);
+    var stop = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (stop) stop.abort(); }, 40000);
+    fetch(URL_, {method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, body: new URLSearchParams({action: 'help', name: v('name'), email: v('email'), topic: 'Question', message: text, version: 'lifetime page'})})
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.status === 'ok') { $('okMail').textContent = v('email'); $('okRef').textContent = r.ticket; $('okP').textContent = num('people'); $('okC').textContent = pcs; $('f').hidden = true; $('ok').hidden = false; $('ok').focus(); }
+        else trouble((r && r.message) || 'That did not work.', mine);
+      })
+      .catch(function () { trouble('We could not confirm that your request arrived. Check your internet and try again.', mine); })
+      .then(function () { clearTimeout(t); busy(false); });
+  };
+})();
+</script></body></html>
