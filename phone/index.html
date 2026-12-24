@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Phone link - Safe Offload Manager</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7qhPCRaCiwq/g4r84lXPjsZXoNvnfSDe3uZtAyo299M='; style-src 'unsafe-inline'; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#141415"><meta name="description" content="Send links to your computer and watch your downloads from your phone."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#141415;--panel:#19191b;--panel2:#232325;--line:#2c2c30;--text:#e6e6e8;--muted:#9a9aa2;--accent:#4cc9d9;--on:#06222a;--bad:#f0807a;--ok:#4cc9d9}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:560px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:18px;font-weight:600;margin:0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.logo{display:flex;align-items:center;gap:10px}.logo svg{color:var(--accent)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.on .dot{background:var(--ok)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 10px}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:76px;resize:vertical}
+.btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:500;background:var(--panel2);color:var(--text);min-height:44px}
+.btn.p{background:var(--accent);color:var(--on)}.btn.g{background:transparent;color:var(--muted)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1}
+.job{padding:12px 0;border-top:1px solid var(--line)}.job:first-of-type{border-top:0;padding-top:0}
+.jn{font-weight:500;overflow-wrap:anywhere}.js{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:2px 0 8px;gap:8px}
+.bar{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .5s}
+@keyframes spin{to{transform:rotate(1turn)}}.btn.busy{opacity:1!important;font-size:0!important;cursor:progress;pointer-events:none}.btn.busy::before{content:"";display:inline-block;width:16px;height:16px;box-sizing:border-box;vertical-align:middle;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}.btn.busy::after{content:attr(data-busy);font-size:15px;margin-left:10px;vertical-align:middle}@media (prefers-reduced-motion:reduce){.btn.busy::before{animation-duration:2.4s}}
+.job .btn{min-height:36px;padding:6px 12px;font-size:14px;margin-top:8px}
+.muted{color:var(--muted);font-size:13px}.err{color:var(--bad);font-size:14px;margin-top:8px}
+.code{font:600 28px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-align:center}
+.bot{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bot .in{max-width:560px;margin:0 auto;display:flex;gap:8px}.bot .btn{flex:1}
+.gear{appearance:none;border:0;background:var(--panel2);color:var(--text);width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hdr{display:flex;align-items:center;gap:8px;margin:4px 0 16px}.hdr h1{flex:1}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}.btn.x{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.jb{display:flex;gap:8px}.jb .btn{flex:none}
+.drv{padding:8px 0;border-top:1px solid var(--line)}.drv:first-child{border-top:0;padding-top:0}.dn{margin-bottom:2px}.disk{margin-top:2px}.disk b{font-weight:600}.disk .bar{margin:8px 0 6px}.disk .low i{background:var(--bad)}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:9}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;width:100%;max-width:528px}.sheet p{margin:0 0 4px}
+.hide{display:none!important}.toast{position:fixed;left:16px;right:16px;bottom:84px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;max-width:528px;margin:0 auto}
+</style></head><body><div class="w">
+<div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><h1>Safe Offload Manager</h1></div><span style="display:flex;align-items:center;gap:8px"><span class="pill" id="pill"><span class="dot"></span><span id="pillT">Not connected</span></span><button class="gear hide" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
+
+<div id="vPair" class="hide"><div class="card"><h2>Connect this phone to your PC</h2>
+<p style="margin:0 0 12px">On your PC open <b>Safe Offload Manager &rarr; Settings &rarr; Phone link</b> and press <b>Pair a phone</b>. Type the 8 digits it shows (or scan its QR code with this phone's camera).</p>
+<input type="tel" id="code" inputmode="numeric" maxlength="8" placeholder="8-digit code" autocomplete="off">
+<div class="row"><button class="btn p" id="pairGo">Connect</button></div><div class="err hide" id="pairErr"></div></div>
+<p class="muted">One account works with one PC and one phone. Connecting a new phone disconnects the old one.</p></div>
+
+<div id="vMain" class="hide">
+<div class="card"><h2>Send a link to your PC</h2><textarea id="link" placeholder="Paste a Dropbox, Google Drive or OneDrive link"></textarea>
+<div class="row"><button class="btn" id="paste">Paste</button><button class="btn p" id="send">Send to PC</button></div><div class="err hide" id="sendErr"></div>
+<div class="muted" id="sendNote" style="margin-top:8px"></div></div>
+<div class="card"><h2>Drives on your PC</h2><div id="diskBox" class="disk muted">Waiting for your PC...</div></div>
+<div class="card"><h2>Downloads on your PC</h2><div id="jobs"><div class="muted">Waiting for your PC...</div></div></div>
+<div class="card hide" id="schedCard"><div id="schedT" class="muted"></div><div class="row"><button class="btn" id="runNow">Run now</button></div></div>
+</div>
+<div id="vSet" class="hide"><div class="hdr"><button class="btn g" id="setBack">&lsaquo; Back</button><h1>Settings</h1></div>
+<div class="card"><h2>Your PC</h2><div id="setPc" class="muted">Waiting for your PC...</div></div>
+<div class="card"><h2>Drives on your PC</h2><div id="setDisk" class="disk muted">Waiting for your PC...</div><div class="muted" style="margin-top:8px">The folder is chosen on the PC, in Safe Offload Manager &rarr; Settings. Downloads you send from this phone are saved there.</div></div>
+<div class="card"><h2>This phone</h2><div class="muted">Disconnecting stops this phone from sending links or seeing your PC. Pair again from the PC to reconnect.</div><div class="row"><button class="btn danger" id="forget">Disconnect this phone</button></div></div></div></div>
+<div class="bot hide" id="bot"><div class="in"><button class="btn" id="pAll">Pause all</button><button class="btn" id="rAll">Resume all</button></div></div>
+<div class="mod hide" id="conf"><div class="sheet"><p id="confT"></p><div class="row"><button class="btn" id="confNo">Keep it</button><button class="btn danger" id="confYes">Yes</button></div></div></div>
+<div class="toast hide" id="toast"></div>
+<script>
+var KEY = 'som_phone_secret', secret = '', timer = null, busy = false, lastOk = 0;
+function $(i) { return document.getElementById(i); }
+function show(id, on) { $(id).classList.toggle('hide', !on); }
+var VIEW = 'main', LASTJOBS = [], CONFIRM = null;
+function view(v) { VIEW = v; show('vMain', v === 'main'); show('vSet', v === 'set'); show('bot', v === 'main'); show('gear', v === 'main' && !!secret); }
+function ask(text, yes, fn) { $('confT').textContent = text; $('confYes').textContent = yes; CONFIRM = fn; show('conf', true); }
+function gb(n) { n = Number(n) || 0; if (n >= 1e12) return (n / 1e12).toFixed(2) + ' TB'; if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' GB'; return Math.round(n / 1e6) + ' MB'; }
+function disksHtml(s) {
+  var list = (s && s.disks) || [];
+  if (!list.length) return diskHtml(s && s.disk);
+  return list.map(function (d) {
+    var pct = Math.min(100, Math.round(100 * (d.total - d.free) / d.total)), low = d.free < 20e9 || d.free < d.total * 0.05;
+    return '<div class="drv"><div class="dn"><b>' + esc(d.n) + '</b> <span class="muted">' + esc(d.k) + (d.d ? ' &middot; downloads are saved here' : '') + '</span></div><div><b>' + gb(d.free) + '</b> free of ' + gb(d.total) + '</div><div class="bar' + (low ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div></div>';
+  }).join('') + (s && s.disk && s.disk.path ? '<div class="muted" style="overflow-wrap:anywhere">Download folder: ' + esc(s.disk.path) + '</div>' : '');
+}
+function diskHtml(d) {
+  if (!d || !d.total) return '<span class="muted">Waiting for your PC...</span>';
+  var used = Math.max(0, d.total - d.free), pct = Math.min(100, Math.round(100 * used / d.total)), low = d.free < 20e9 || d.free < d.total * 0.05;
+  return '<div><b>' + gb(d.free) + '</b> free of ' + gb(d.total) + '</div><div class="bar' + (low ? ' low' : '') + '"><i style="width:' + pct + '%"></i></div><div class="muted" style="overflow-wrap:anywhere">Saving to ' + esc(d.path || '') + (d.ok === false ? ' (drive not connected)' : '') + '</div>';
+}
+function store(v) { try { if (v === null) localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) {} }
+function load() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+var SERVER = 'https://script.google.com/macros/s/AKfycbxCVUH0Grh5q2_Plj2p7d6FzzyYS0N6Sy8GfWFP_Nl6qBMRXoQ1MiNovc4pTar83L6qAw/exec';
+function api(a, ok, fail) {
+  var o = {action: 'phone'}, k, stop = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (stop) stop.abort(); }, 40000);
+  for (k in a) o[k] = a[k];
+  fetch(SERVER, {method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, body: new URLSearchParams(o)}).then(function (r) { return r.json(); }).then(function (r) { clearTimeout(t); ok(r || {}); }, function (e) { clearTimeout(t); if (fail) fail(e); });
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function toast(t) { var el = $('toast'); el.textContent = t; show('toast', true); setTimeout(function () { show('toast', false); }, 3500); }
+function ago(s) { if (s < 0) return 'never'; if (s < 90) return 'a moment ago'; if (s < 3600) return Math.round(s / 60) + ' min ago'; if (s < 86400) return Math.round(s / 3600) + ' h ago'; return Math.round(s / 86400) + ' days ago'; }
+function eta(s) { if (!s || s < 0) return ''; if (s < 90) return 'about a minute left'; if (s < 5400) return Math.round(s / 60) + ' min left'; return (s / 3600).toFixed(1) + ' h left'; }
+var LAB = {queued: 'Waiting', running: 'Downloading', paused: 'Paused', scanning: 'Reading folder', done: 'Finished', error: 'Needs attention', storage: 'Disk full or not connected', waiting: 'No internet', decision: 'Waiting for your choice'};
+
+function bz(b, t) { if (!b) return; b.disabled = !!t; b.classList.toggle('busy', !!t); if (t) { b.setAttribute('data-busy', t); b.setAttribute('aria-busy', 'true'); } else { b.removeAttribute('data-busy'); b.removeAttribute('aria-busy'); } }
+/* a job button stays busy until the PC reports the change (or 25 seconds) */
+var WAITJ = {};
+function waiting(j) { var w = WAITJ[j.id]; if (w && (w.st !== j.status || Date.now() > w.until)) { delete WAITJ[j.id]; w = null; } return w; }
+function pair() {
+  if ($('pairGo').disabled) return;
+  var c = $('code').value.replace(/[^0-9]/g, ''); if (c.length !== 8) { $('pairErr').textContent = 'Type all 8 digits.'; show('pairErr', true); return; }
+  bz($('pairGo'), 'Connecting…'); show('pairErr', false);
+  var ua = navigator.userAgent, nm = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android phone' : 'Phone';
+  api({op: 'pair', code: c, name: nm}, function (r) {
+    bz($('pairGo'));
+    if (r.status === 'ok') { secret = r.secret; store(secret); start(); }
+    else { $('pairErr').textContent = r.status === 'locked' ? 'Too many tries. Wait 10 minutes.' : 'That code is not right or has expired. Press Pair a phone again on the PC.'; show('pairErr', true); }
+  }, function () { bz($('pairGo')); $('pairErr').textContent = 'Could not reach the server. Check your connection.'; show('pairErr', true); });
+}
+function start() { show('vPair', false); show('pill', true); view('main'); poll(); }
+function lost() { secret = ''; store(null); clearTimeout(timer); show('pill', false); $('pillT').textContent = ''; show('vMain', false); show('vSet', false); show('bot', false); show('gear', false); show('vPair', true); }
+function poll() {
+  clearTimeout(timer); if (!secret) return;
+  if (document.hidden) { timer = setTimeout(poll, 4000); return; }
+  api({op: 'state', secret: secret}, function (r) {
+    if (r.status === 'unpaired') { lost(); return; }
+    lastOk = Date.now(); draw(r); timer = setTimeout(poll, 5000);
+  }, function () { $('pillT').textContent = 'No connection'; $('pill').classList.remove('on'); timer = setTimeout(poll, 8000); });
+}
+function draw(r) {
+  var on = r.pc && r.pc.online; $('pill').classList.toggle('on', !!on);
+  $('pillT').textContent = on ? (r.pc.name || 'PC') + ' online' : 'PC offline' + (r.pc && r.pc.ago >= 0 ? ', seen ' + ago(r.pc.ago) : '');
+  $('sendNote').textContent = on ? '' : 'Your PC is off or asleep. Links you send wait here and start as soon as it is back on.';
+  var s = r.state, jobs = (s && s.jobs) || []; LASTJOBS = jobs;
+  var dh = disksHtml(s); $('diskBox').innerHTML = dh; $('setDisk').innerHTML = dh;
+  $('setPc').innerHTML = on ? '<b style="color:var(--text)">' + esc(r.pc.name || 'PC') + '</b> is online.' + (s && s.v ? ' App version ' + esc(s.v) + '.' : '') : 'Your PC is offline' + (r.pc && r.pc.ago >= 0 ? ', last seen ' + ago(r.pc.ago) : '') + '.';
+  $('jobs').innerHTML = jobs.length ? jobs.map(function (j) {
+    var paused = j.status === 'paused' || j.status === 'error', done = j.status === 'done', w = waiting(j);
+    return '<div class="job"><div class="jn">' + esc(j.name) + '</div><div class="js"><span>' + esc(LAB[j.status] || j.status) + (j.message && j.status !== 'running' && String(j.message).toLowerCase() !== String(LAB[j.status] || '').toLowerCase() && j.message !== 'Paused' ? ' - ' + esc(j.message) : '') + '</span><span>' + Math.round(j.pct || 0) + '%</span></div>' +
+      '<div class="bar"><i style="width:' + (j.pct || 0) + '%"></i></div><div class="js" style="margin:6px 0 0"><span>' + esc(j.left ? j.left + ' file' + (j.left === 1 ? '' : 's') + ' left' : '') + '</span><span>' + esc(eta(j.eta)) + '</span></div>' +
+      (done ? '' : '<div class="jb"><button class="btn' + (w ? ' busy" disabled aria-busy="true" data-busy="' + w.t : '') + '" data-j="' + esc(j.id) + '" data-a="' + (paused ? 'resume' : 'pause') + '">' + (paused ? 'Resume' : 'Pause') + '</button><button class="btn x"' + (w ? ' disabled' : '') + ' data-j="' + esc(j.id) + '" data-a="cancel">Cancel</button></div>') + '</div>';
+  }).join('') : '<div class="muted">' + (on ? 'Nothing is downloading right now.' : 'Waiting for your PC...') + '</div>';
+  var sc = s && s.sch; show('schedCard', !!(sc && sc.on && (!sc.active || sc.override)));
+  if (sc) { $('schedT').textContent = sc.text; $('runNow').textContent = sc.override ? 'Back to schedule' : 'Run now'; $('runNow').setAttribute('data-a', sc.override ? 'back_to_schedule' : 'run_now'); }
+}
+function cmd(o, note, b, t, good) {
+  var id = o.job, st = '';
+  if (id) { LASTJOBS.forEach(function (j) { if (j.id === id) st = j.status; }); WAITJ[id] = {st: st, t: t, until: Date.now() + 25000}; }
+  bz(b, t); o.op = 'cmd'; o.secret = secret;
+  api(o, function (r) {
+    if (!id || r.status !== 'ok') { bz(b); delete WAITJ[id]; }
+    if (r.status === 'ok' && good) good();
+    if (r.status === 'ok') { toast(note || 'Sent to your PC.'); setTimeout(poll, 400); }
+    else if (r.status === 'badurl') { $('sendErr').textContent = 'That is not a web link (it must start with http).'; show('sendErr', true); }
+    else if (r.status === 'unpaired') lost();
+    else toast(r.status === 'full' ? 'Too many commands waiting. Turn your PC on first.' : r.status === 'slow' ? 'Slow down a little.' : 'Could not send.');
+  }, function () { bz(b); delete WAITJ[id]; toast('No connection. Try again.'); });
+}
+$('pairGo').onclick = pair; $('code').onkeydown = function (e) { if (e.key === 'Enter') pair(); };
+$('paste').onclick = function () { try { navigator.clipboard.readText().then(function (t) { $('link').value = t; }, function () { toast('Long-press the box and choose Paste.'); $('link').focus(); }); } catch (e) { toast('Long-press the box and choose Paste.'); $('link').focus(); } };
+$('send').onclick = function () { show('sendErr', false); var u = $('link').value.trim(); if (!u) { $('sendErr').textContent = 'Paste a link first.'; show('sendErr', true); return; } cmd({cmd: 'add', url: u}, 'Sent. Your PC starts it within seconds.', $('send'), 'Sending…', function () { if ($('link').value.trim() === u) $('link').value = ''; }); };
+$('pAll').onclick = function () { cmd({cmd: 'pause_all'}, 'Pausing everything.', $('pAll'), 'Pausing…'); };
+$('rAll').onclick = function () { cmd({cmd: 'resume_all'}, 'Resuming everything.', $('rAll'), 'Resuming…'); };
+$('runNow').onclick = function () { cmd({cmd: $('runNow').getAttribute('data-a') || 'run_now'}, 'Done.', $('runNow'), 'Working…'); };
+$('jobs').onclick = function (e) {
+  var b = e.target.closest('button[data-j]'); if (!b) return;
+  var a = b.getAttribute('data-a'), id = b.getAttribute('data-j');
+  if (a === 'cancel') {
+    var nm = ''; LASTJOBS.forEach(function (j) { if (j.id === id) nm = j.name; });
+    ask('Cancel "' + nm + '"? Your PC stops it and removes it from the list. Files already downloaded stay on the PC.', 'Yes, cancel it', function () { var x = [].filter.call(document.querySelectorAll('button[data-j]'), function (q) { return q.getAttribute('data-j') === id; })[0]; cmd({cmd: 'cancel', job: id}, 'Cancelling.', x, 'Cancelling…'); });
+    return;
+  }
+  cmd({cmd: a, job: id}, a === 'pause' ? 'Pausing.' : 'Resuming.', b, a === 'pause' ? 'Pausing…' : 'Resuming…');
+};
+$('gear').onclick = function () { view('set'); window.scrollTo(0, 0); };
+$('setBack').onclick = function () { view('main'); };
+$('confNo').onclick = function () { show('conf', false); CONFIRM = null; };
+$('confYes').onclick = function () { show('conf', false); var f = CONFIRM; CONFIRM = null; if (f) f(); };
+$('forget').onclick = function () { ask('Disconnect this phone from your PC? You will need a new code from the PC to connect again.', 'Yes, disconnect', function () { bz($('forget'), 'Disconnecting…'); var end = function () { bz($('forget')); lost(); }; api({op: 'unpair', secret: secret}, end, end); }); };
+document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+secret = load(); var pre = (/pair=(\d{8})(?!\d)/.exec(location.hash) || [])[1] || '';
+if (location.hash) history.replaceState(null, '', location.pathname);          /* the code works once and stays out of the history */
+window.addEventListener('hashchange', function () { if (/pair=\d{8}/.test(location.hash)) location.reload(); });
+if (secret && !pre) start(); else { show('pill', false); show('vPair', true); if (pre) { $('code').value = pre; pair(); } }
+</script></body></html>
