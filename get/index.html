@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-txHqe/sc5IlMh5MMAq4T08YEjFQr3pYfCCQND1cqIoI=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tooJW908X+3rPVbYDtZaCzfJWnddtEpz1Z60NO3GZnE=' https://docs.google.com; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
 <style>
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -81,6 +81,9 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 .sc .hrs{display:flex;justify-content:space-between;font:12px/16px var(--mono);color:var(--muted);margin-bottom:12px}
 @media (max-width:1007px){.hero{grid-template-columns:1fr;gap:32px}.hero .stack{max-width:560px}}
 @media (max-width:760px){.hero{padding:32px 0}.hero h1{font-size:36px;line-height:40px}.stack{--dx:12px;-webkit-mask-image:linear-gradient(90deg,#000 87%,transparent 103%);mask-image:linear-gradient(90deg,#000 87%,transparent 103%)}.sc h3 button,.sc .b{padding-left:16px;padding-right:16px}}
+@media (max-width:760px){body .w{display:flex;flex-direction:column}.w>*{order:5}.w>.brand,.hero>div:first-child{order:0}.hero{display:contents}.hero>div:first-child{padding:32px 0 24px}
+.w>.dl{order:1;grid-template-columns:1fr 1fr;gap:12px}.w>.phone{order:2;margin:12px 0 0}.hero>.stack{order:3;width:100%;margin-top:32px}.w>.under{order:4;margin-top:24px}
+.os{padding:16px}.os h2{font-size:18px;line-height:24px}.os p{font-size:14px;line-height:20px;margin-bottom:16px}.os .btn{padding:12px 8px}.lg{display:none}.os .btn.busy::after{content:"Checking"}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="w">
 <div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
@@ -115,12 +118,12 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 <div class="dl">
   <div class="os">
     <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Windows</h2>
-    <p>Windows 10 or 11, about 40 MB</p>
+    <p>Windows 10 or 11, about&nbsp;40&nbsp;MB</p>
     <a class="btn busy" data-busy="Checking the version…" id="dlW" href="#" target="_top" rel="noopener" aria-disabled="true">Checking the version&hellip;</a>
   </div>
   <div class="os">
     <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16"/><path d="M2.5 16h19v1a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></svg>Mac</h2>
-    <p>macOS 11 or newer with an Apple chip, about 12 MB</p>
+    <p>macOS 11 or newer with an Apple chip<span class="lg">, about 12 MB</span></p>
     <a class="btn busy" data-busy="Checking the version…" id="dlM" href="#" target="_top" rel="noopener" aria-disabled="true">Checking the version&hellip;</a>
   </div>
 </div>
@@ -216,7 +219,7 @@ function fill(row, sfx, os) {
   $('fp' + sfx).textContent = row.sha || 'Not listed';
   a.classList.remove('busy');
   if (!ver || !m) { a.textContent = 'Not published yet'; return; }
-  a.href = ver === GH[sfx] ? 'https://github.com/safeoffloadmanager/safeoffloadmanager.github.io/releases/download/v' + ver + '/' + (sfx === 'W' ? 'SafeOffloadManager-Windows.zip' : 'SafeOffloadManager-mac.zip') : 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); if (sfx === 'W' && ver !== GH.W) $('w1').textContent = 'Open SafeOffloadManager-Setup.exe from your Downloads.'; a.textContent = 'Download ' + ver + ' for ' + os;
+  a.href = ver === GH[sfx] ? 'https://github.com/safeoffloadmanager/safeoffloadmanager.github.io/releases/download/v' + ver + '/' + (sfx === 'W' ? 'SafeOffloadManager-Windows.zip' : 'SafeOffloadManager-mac.zip') : 'https://drive.usercontent.google.com/download?id=' + m[1] + '&export=download&confirm=t'; a.removeAttribute('aria-disabled'); if (sfx === 'W' && ver !== GH.W) $('w1').textContent = 'Open SafeOffloadManager-Setup.exe from your Downloads.'; a.textContent = 'Download'; var lg = document.createElement('span'); lg.className = 'lg'; lg.textContent = '\u00a0' + ver + ' for ' + os; a.appendChild(lg); a.setAttribute('aria-label', 'Download ' + ver + ' for ' + os);
   a.onclick = function () { setTimeout(function () { a.setAttribute('data-busy', 'Starting your download…'); a.classList.add('busy'); }, 0); setTimeout(function () { a.classList.remove('busy'); }, 5000); };
 }
 (function () {                                  // the cards take turns by themselves; pointing at them pauses it, pressing one brings it forward and stops it
