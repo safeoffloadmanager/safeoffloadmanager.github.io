@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U0nySIyD7wRGOfzHAtwDx8ZusFglIy4PLNMJfbPdIpA='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z+2MAq4S56A3yo4QTypX59rlta/IQqOmizcyFYDSJyk='; style-src 'unsafe-inline'; img-src data: 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:title" content="Safe Offload Manager for Windows and Mac"><meta property="og:description" content="A Windows and Mac app that saves whole Google Drive, Dropbox and OneDrive folders and carries on from the same point if the internet or power goes."><meta property="og:type" content="website"><meta property="og:url" content="https://safeoffloadmanager.github.io/get/"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 32 32'%3E%3Crect x='-4' y='-4' width='32' height='32' rx='7' fill='%23141416'/%3E%3Cpath d='M12 4v11m-5-4 5 5 5-5M5 20h14' fill='none' stroke='%234cc9d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><title>Download Safe Offload Manager</title>
 <style>
 :root{--bg:#141415;--panel:#1a1a1c;--panel2:#242427;--line:rgba(230,230,232,.1);--text:#e6e6e8;--text2:#b4b4bb;--muted:#96969e;--accent:#4cc9d9;--on:#06222a;--ok:#6cc495;--bad:#f0807a;--mono:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/24px -apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
@@ -85,9 +85,52 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 @media (max-width:760px){body .w{display:flex;flex-direction:column}.w>*{order:5}.w>.brand,.hero>div:first-child{order:0}.hero{display:contents}.hero>div:first-child{padding:32px 0 24px}
 .w>.dl{order:1;grid-template-columns:1fr 1fr;gap:12px}.w>.phone{order:2;margin:12px 0 0}.hero>.stack{order:3;width:100%;margin-top:32px}.w>.under{order:4;margin-top:24px}
 .os{padding:16px}.os h2{font-size:18px;line-height:24px}.os p{font-size:14px;line-height:20px;margin-bottom:16px}.os .btn{padding:12px 8px}.lg{display:none}.os .btn.busy::after{content:"Checking"}}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand nav{display:flex;gap:24px;margin-left:auto;font-weight:400;font-size:15px}.brand nav a{color:var(--text2);text-decoration:none;padding:8px 0}.brand nav a:hover{color:var(--text)}
+.big{margin-top:80px;scroll-margin-top:24px}.big>h2{font-size:28px;line-height:36px;letter-spacing:-.01em;text-wrap:balance}.big>.lead{color:var(--text2);max-width:66ch;margin-top:8px;text-wrap:pretty}.ft p,.fine{text-wrap:pretty}
+.w>.cols{scroll-margin-top:24px;margin-top:80px}@media (max-width:760px){.w>.cols{margin-top:56px}}
+.ui{display:block;width:100%;height:auto;border-radius:16px}.ui.ln{border:1px solid var(--line)}
+.what .ui{margin-top:32px;border:1px solid var(--line)}
+.vs{width:100%;border-collapse:collapse;margin-top:24px;font-size:15px}.vs th,.vs td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1px solid var(--line);font-weight:400;color:var(--text2)}
+.vs thead th{border-top:0;padding:0 24px 12px 0;color:var(--muted);font-size:14px}.vs tbody th{width:22%;color:var(--text);font-weight:500}.vs td{width:39%}.vs td:last-child{color:var(--text);padding-right:0}
+.calc{margin-top:32px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.calc>div{padding:32px}.calc>div+div{border-top:1px solid var(--line)}
+.calc .sl{display:grid;grid-template-columns:1fr 1fr;gap:48px}.calc label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:15px}.calc output{font:500 20px/24px var(--mono);white-space:nowrap}
+.calc input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:32px;margin:4px 0 0;background:none;cursor:pointer}.calc input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.calc input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,0%),#3a3a3f var(--p,0%))}.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--text)}
+.calc input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,0%),#3a3a3f var(--p,0%))}.calc input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--text)}
+.tm h3,.yr h3{font-size:15px;line-height:20px;color:var(--text2);font-weight:400}
+.tm .rw{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px}.tm .rw>b{display:block;font-size:15px;line-height:20px}.tm .rw>b small{display:block;font:13px/20px var(--mono);color:var(--muted)}
+.tm .tr{display:flex;gap:4px;height:64px}.tm .tr i{display:block;flex:none;min-width:6px;border-radius:8px;background:#4a4a50}.tm .tr i.a{background:var(--accent)}
+.tm .won{flex:none;display:flex;align-items:center;padding:0 20px;border-radius:8px;border:1px dashed var(--accent);background:rgba(76,201,217,.1);color:var(--accent);font-size:28px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}.tm .won small{font-size:15px;letter-spacing:0;color:var(--text);font-weight:400;margin-left:8px}
+.tm .ax{position:relative;height:20px;margin:12px 0 0 128px;border-top:1px solid var(--line);font:12px/16px var(--mono);color:var(--muted)}.tm .ax span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}.tm .ax span:first-child{transform:none}.tm .ax span:last-child{transform:translateX(-100%)}
+.yr{display:grid;grid-template-columns:248px minmax(0,1fr);gap:32px;align-items:center}.yr b{display:block;margin-top:4px;font-size:32px;line-height:40px;letter-spacing:-.02em}
+.yr .dy{display:flex;flex-wrap:wrap;gap:6px}.yr .dy i{position:relative;width:28px;height:28px;border-radius:6px;background:var(--accent);overflow:hidden}.yr .dy i::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:rgba(6,34,42,.35)}.yr .dy i.h{background:linear-gradient(90deg,var(--accent) 50%,var(--panel2) 50%)}.yr .dy.m i{width:20px;height:20px;border-radius:5px}.yr .dy.m i::before{height:5px}
+.fine{color:var(--muted);font-size:14px;line-height:20px;margin-top:16px;max-width:76ch}.fine a{color:var(--text2)}
+.day1{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}.day1 li{border-top:2px solid var(--line);padding-top:16px}.day1 li.app{border-color:var(--accent)}
+.day1 time{display:block;font:14px/20px var(--mono);color:var(--muted)}.day1 b{display:block;margin-top:4px}.day1 span{display:block;margin-top:4px;color:var(--text2);font-size:15px}
+.ch{margin-top:56px;font-size:20px;line-height:28px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:40px;align-items:start;padding:32px 0;border-top:1px solid var(--line)}.ch+.ft{margin-top:16px}
+.ft h4{margin:0;font-size:18px;line-height:24px;font-weight:500}.ft p{color:var(--text2);font-size:15px;margin-top:8px}.ft .pro{color:var(--muted);font-size:14px;line-height:20px}
+.ft .ph3{display:flex;justify-content:center;padding:32px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.ft .ph3 .ui{width:300px;border:1px solid var(--line);border-radius:24px}
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin:16px 0 0}.also div{border-top:1px solid var(--line);padding:16px 0 24px}.also dt{font-weight:500}.also dd{margin:4px 0 0;color:var(--text2);font-size:15px}
+.get2{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:48px;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.get2 h2{font-size:24px;line-height:32px}.get2 p{color:var(--text2);margin-top:4px}.get2 .btn{width:auto;margin:0;flex:none;padding:12px 24px}
+.safe,.faq{margin-top:80px;scroll-margin-top:24px}
+@media (max-width:1007px){.ft{grid-template-columns:1fr;gap:20px}.ft .ui{max-width:600px}.ft .ph3{max-width:600px}}
+@media (max-width:760px){.brand nav{display:none}.big,.safe,.faq{margin-top:56px}.big>h2{font-size:24px;line-height:32px}.calc>div{padding:20px 16px}.calc .sl{grid-template-columns:1fr;gap:20px}.tm .rw{grid-template-columns:1fr;gap:8px}.tm .rw>b{display:flex;justify-content:space-between;align-items:baseline}.tm .tr{height:56px}.tm .won{padding:0 12px;font-size:20px}.tm .won small{display:none}.tm .ax{margin-left:0}.yr{grid-template-columns:1fr;gap:16px}
+.day1{grid-template-columns:1fr;gap:20px;margin-top:32px}.also{grid-template-columns:1fr 1fr}.get2{flex-direction:column;align-items:stretch;gap:20px;padding:24px 16px}.what .ui{margin-top:24px}.ch{margin-top:40px}.ft{padding:24px 0}
+.vs,.vs tbody,.vs tr,.vs th,.vs td{display:block;width:auto!important}.vs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vs tr{border-top:1px solid var(--line);padding:16px 0}.vs tbody th,.vs td{border:0;padding:0}.vs td{margin-top:8px}.vs td::before{content:attr(data-h);display:block;color:var(--muted);font-size:13px;line-height:20px}}
+@media (max-width:560px){.also{grid-template-columns:1fr}.also div{padding-bottom:16px}}
+/* the way down: rests above "What it does", and stays at the bottom edge of the screen until you get there */
+.nx{position:sticky;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;gap:12px;height:72px;margin-top:32px;border-top:1px solid var(--line);background:var(--bg);color:var(--text);font-size:17px;line-height:24px;font-weight:500;text-decoration:none}.nx+.big{margin-top:40px}
+.nx i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);overflow:hidden;transition:transform .15s}.nx:hover i{transform:translateY(4px)}.nx:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:12px}
+.nx svg{width:20px;height:20px;animation:drop 2.4s cubic-bezier(.2,.7,.2,1) infinite}@keyframes drop{0%,45%{transform:none}65%{transform:translateY(32px)}65.01%{transform:translateY(-32px)}90%,100%{transform:none}}
+/* small laptop screens: the download buttons stay above the bar */
+@media (min-width:1008px) and (max-height:840px){.w{padding-top:16px}.hero{padding:12px 0 16px}.stack{--dy:24px}.sc:not(.f) h3 button{height:24px;font-size:14px}.nx{height:56px}.os{display:grid;grid-template-columns:minmax(0,1fr) 224px;column-gap:16px;align-content:start;padding:16px 20px}.os p{grid-row:2/4;font-size:14px;line-height:20px;margin:4px 0 0}.os h2{grid-row:1}.os .btn{grid-column:2;grid-row:1/3;padding-left:8px;padding-right:8px;white-space:nowrap}.os .btn~*{grid-column:2;grid-row:3}}
+@media (max-width:760px){.nx{height:64px;margin-top:24px}}
+@media (prefers-reduced-motion:reduce){.nx svg{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div class="w">
-<div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager</div>
+<div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Safe Offload Manager<nav aria-label="On this page"><a href="#what">What it does</a><a href="#time">Your time</a><a href="#features">Features</a><a href="#questions">Questions</a><a href="#how">How to use it</a></nav></div>
 
 <div class="hero">
   <div>
@@ -116,7 +159,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 
 <section class="phone" id="phone" aria-labelledby="phT"><h2 id="phT">On your phone?</h2><p>The app runs on Windows and Mac. Send this link to yourself, then open it on your computer.</p>
 <button class="btn" id="phS" type="button">Share the link</button><div class="ph2"><a class="btn two" id="phE" href="#">E-mail it</a><button class="btn two" id="phC" type="button">Copy link</button></div><div class="ph-ok" id="phOk" role="status"></div></section>
-<div class="dl">
+<div class="dl" id="download">
   <div class="os">
     <h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Windows</h2>
     <p>Windows 10 or 11, about&nbsp;40&nbsp;MB</p>
@@ -130,7 +173,112 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 </div>
 <div class="under"><div id="news" aria-live="polite"></div><div>Mac with an Intel chip? A version is available on request through Ask for help below.</div></div>
 
-<div class="cols">
+<a class="nx" href="#what">See what it does<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg></i></a>
+<section class="big what" id="what">
+  <h2>What it does</h2>
+  <p class="lead">Someone sends you a link to a shared folder. Safe Offload Manager copies the whole folder to your computer, with the same folders inside. It checks the size of every file, tries failed files again, and carries on after a lost connection or a restart.</p>
+  <picture><source media="(max-width:560px)" srcset="ui/summary-m.webp" width="686" height="872"><img class="ui" src="ui/window.webp" width="2240" height="1440" alt="The app downloading a folder called Project files: 17 of 36 files are done, 79.6 GB of 108 GB, with the speed, the time remaining and both save locations"></picture>
+  <p class="fine">Works with Google Drive, Dropbox, OneDrive (beta) and direct links. The folder must be shared as &ldquo;Anyone with the link&rdquo;.</p>
+</section>
+
+<section class="big" id="why">
+  <h2>Why not just press Download in the browser?</h2>
+  <p class="lead">For a few small files, you can. With a big folder, these are the moments that cost you an evening.</p>
+  <table class="vs"><thead><tr><th scope="col">What happens</th><th scope="col">In the browser</th><th scope="col">With Safe Offload Manager</th></tr></thead><tbody>
+    <tr><th scope="row">The internet drops</th><td data-h="In the browser">The download can fail and start again from zero</td><td data-h="With Safe Offload Manager">It carries on from the same byte</td></tr>
+    <tr><th scope="row">The folder is huge</th><td data-h="In the browser">You wait for zips, unpack them and put the folders back together</td><td data-h="With Safe Offload Manager">Every file lands in its own folder, with no zips</td></tr>
+    <tr><th scope="row">A few files fail</th><td data-h="In the browser">You compare folders by hand to find them</td><td data-h="With Safe Offload Manager">It tries them again and lists any that still fail</td></tr>
+    <tr><th scope="row">The disk fills up</th><td data-h="In the browser">The download stops, often near the end</td><td data-h="With Safe Offload Manager">It moves to your second drive, or pauses before the disk is full</td></tr>
+    <tr><th scope="row">You need one part now</th><td data-h="In the browser">You wait for everything</td><td data-h="With Safe Offload Manager">You choose the folder that downloads first</td></tr>
+  </tbody></table>
+</section>
+
+<section class="big" id="time">
+  <h2>Give your hours to the work, not to the download</h2>
+  <p class="lead">A big folder keeps asking for you. Wait for the zip, watch the bar, unpack, look for what is missing. The app takes over that part. You paste the link once and go back to your project.</p>
+  <div class="calc">
+    <div class="sl">
+      <div><label for="cF">Folders you download in a week<output id="cFo" for="cF">3</output></label><input type="range" id="cF" min="1" max="10" value="3"></div>
+      <div><label for="cM">Minutes you spend on each one<output id="cMo" for="cM">30</output></label><input type="range" id="cM" min="10" max="60" step="5" value="30"></div>
+    </div>
+    <div class="tm">
+      <h3>Your time in a month: waiting, unpacking and checking</h3>
+      <div class="rw"><b>By hand<small id="cA">6 h 30 min</small></b><div class="tr"><i id="bA" style="width:81%"></i></div></div>
+      <div class="rw"><b>With the app<small id="cB">26 min</small></b><div class="tr"><i class="a" id="bB" style="width:5%"></i><div class="won" id="bW" style="width:75%"><span id="cH">6 hours</span><small>back for your work</small></div></div></div>
+      <div class="ax" id="cX" aria-hidden="true"></div>
+    </div>
+    <div class="yr"><div><h3>In a year you win back</h3><b id="cD">9 working days</b></div><div class="dy" id="cT" aria-hidden="true"></div></div>
+  </div>
+  <p class="fine">This is worked out from your own numbers, so it is an estimate, not a promise. It counts 2 minutes per folder with the app and 8 hours in a working day. Is it worth it? Put the hours next to the <a href="../plans/">price of a plan</a>, which stays the same however many folders you download.</p>
+  <ol class="day1">
+    <li><time>17:30</time><b>You paste the link</b><span>Choose where to save. About two minutes.</span></li>
+    <li><time>17:32</time><b>You go back to work</b><span>The download waits for tonight, so your internet stays free.</span></li>
+    <li class="app"><time>23:00</time><b>The app starts</b><span>It downloads, retries and checks every file while you sleep.</span></li>
+    <li><time>09:00</time><b>You start your day</b><span>The folder is on your drive and the report is in your inbox.</span></li>
+  </ol>
+  <p class="fine">Leave the computer on overnight. The night schedule and the e-mail report are part of Pro and Lifetime.</p>
+</section>
+
+<section class="big" id="features">
+  <h2>Every feature, shown in the app</h2>
+  <p class="lead">These are the app&rsquo;s real screens. Only the project names and numbers are made up. The free trial opens all of them.</p>
+  <h3 class="ch">Start a download</h3>
+  <div class="ft"><div><h4>Paste one link</h4><p>Paste a folder or file link, choose where to save and click Start downloading. The app reads the whole folder and keeps the same folders on your computer.</p></div><picture><source media="(max-width:560px)" srcset="ui/new-m.webp" width="686" height="1228"><img class="ui" src="ui/new.webp" width="1200" height="1072" loading="lazy" decoding="async" alt="The New download window with a Google Drive link and two save folders, D:\Projects and E:\Backup"></picture></div>
+  <div class="ft"><div><h4>Some files are already there</h4><p>Skip them, replace only the ones that are different, or overwrite everything. You can run the same link again without ending up with copies.</p></div><picture><source media="(max-width:560px)" srcset="ui/existing-m.webp" width="686" height="956"><img class="ui" src="ui/existing.webp" width="1200" height="796" loading="lazy" decoding="async" alt="The Files already exist window with three choices: skip, replace only if different, overwrite all"></picture></div>
+  <h3 class="ch">Know where everything is</h3>
+  <div class="ft"><div><h4>See the status of every file</h4><p>Each file shows Waiting, its progress, Done or Failed. Filter the list, search it, or let the app check that every file is on your disk with the right size.</p></div><picture><source media="(max-width:560px)" srcset="ui/files-m.webp" width="686" height="1182"><img class="ui" src="ui/files.webp" width="1200" height="1022" loading="lazy" decoding="async" alt="The file list: two files are done, one is at 63 percent and two are waiting"></picture></div>
+  <div class="ft"><div><h4>Get the folder you need first</h4><p>Click Download first and that folder moves to the front. Start working with it while the rest arrives.</p></div><picture><source media="(max-width:560px)" srcset="ui/folders-m.webp" width="686" height="754"><img class="ui" src="ui/folders.webp" width="1200" height="754" loading="lazy" decoding="async" alt="The folder list: Videos is done, Photos is set to download first, Audio and Documents wait"></picture></div>
+  <div class="ft"><div><h4>Use more than one drive</h4><p>When the first drive is nearly full, the next file goes to the next one. If no drive has room, downloads pause before the disk is full.</p></div><picture><source media="(max-width:560px)" srcset="ui/drives-m.webp" width="686" height="570"><img class="ui" src="ui/drives.webp" width="1200" height="530" loading="lazy" decoding="async" alt="Two save locations: D: with 64 GB free and E: with 1.21 TB free"></picture></div>
+  <h3 class="ch">It keeps going</h3>
+  <div class="ft"><div><h4>Carry on from the same point</h4><p>Internet gone, power cut, or you pressed Pause: finished files stay finished, and a half-done file continues from the byte where it stopped.</p></div><picture><source media="(max-width:560px)" srcset="ui/resume-m.webp" width="686" height="736"><img class="ui ln" src="ui/resume.webp" width="1360" height="584" loading="lazy" decoding="async" alt="A paused download with the button Resume from 74 percent"></picture></div>
+  <div class="ft"><div><h4>It starts again by itself</h4><p>The app opens with your computer, continues what was unfinished and keeps the computer awake while it downloads.</p></div><picture><source media="(max-width:560px)" srcset="ui/startup-m.webp" width="686" height="862"><img class="ui ln" src="ui/startup.webp" width="1200" height="662" loading="lazy" decoding="async" alt="Startup settings: start with Windows, resume automatically, keep the PC awake and keep running when closed, all switched on"></picture></div>
+  <h3 class="ch">It fits around your day</h3>
+  <div class="ft"><div><h4>Download at night</h4><span class="pro">Pro and Lifetime</span><p>Pick the hours and the days. Downloads start and stop by themselves, so the internet is free while you work.</p></div><picture><source media="(max-width:560px)" srcset="ui/schedule-m.webp" width="686" height="836"><img class="ui ln" src="ui/schedule.webp" width="1200" height="620" loading="lazy" decoding="async" alt="The schedule set from 23:00 to 07:00 on every day of the week"></picture></div>
+  <div class="ft"><div><h4>Leave some internet for everyone else</h4><p>Set a speed limit during the day, choose how many connections to use, and decide how much space always stays free on your drives.</p></div><picture><source media="(max-width:560px)" srcset="ui/speed-m.webp" width="686" height="752"><img class="ui ln" src="ui/speed.webp" width="1200" height="512" loading="lazy" decoding="async" alt="Settings for free space, connections and a speed limit of 5 MB per second"></picture></div>
+  <div class="ft"><div><h4>Check it from your phone</h4><span class="pro">Pro and Lifetime</span><p>Pair your phone once. Then send links to your computer, pause or resume, and watch the progress from anywhere. The computer has to be on with the app running.</p></div><div class="ph3"><img class="ui" src="ui/phone.webp" width="750" height="1400" loading="lazy" decoding="async" alt="The phone page: a box to send a link, and Project files downloading at 63 percent"></div></div>
+  <h3 class="ch">Proof when it is done</h3>
+  <div class="ft"><div><h4>Show that everything arrived</h4><span class="pro">Pro and Lifetime</span><p>Make a delivery report with every file, its size and its SHA-256 fingerprint. Print it to PDF and send it to your client. Deep check reads every file again to find damage.</p></div><img class="ui" src="ui/report.webp" width="1440" height="1252" loading="lazy" decoding="async" alt="A delivery report: complete, 36 of 36 files fingerprinted, none failed"></div>
+  <div class="ft"><div><h4>Hear about it when it finishes</h4><p>Get a pop-up on your computer. On Pro and Lifetime you can also get a report by e-mail.</p></div><picture><source media="(max-width:560px)" srcset="ui/alerts-m.webp" width="686" height="592"><img class="ui ln" src="ui/alerts.webp" width="1200" height="472" loading="lazy" decoding="async" alt="Alert settings: desktop alert, fingerprint every file and e-mail report, all switched on"></picture></div>
+  <h3 class="ch">Also in the app</h3>
+  <dl class="also">
+    <div><dt>Several downloads together</dt><dd>Two at the same time on Plus, as many as you like on Pro and Lifetime.</dd></div>
+    <div><dt>History</dt><dd>Every finished download with its date and size. One click downloads it again.</dd></div>
+    <div><dt>File list</dt><dd>Export all files, sizes and results as a CSV that opens in Excel. Part of Pro and Lifetime.</dd></div>
+    <div><dt>More than one computer</dt><dd>One on Plus, 2 on Pro and 3 on Lifetime, with the same login.</dd></div>
+    <div><dt>Dark, light or automatic</dt><dd>Choose a theme, or let the app follow your computer.</dd></div>
+    <div><dt>Updates inside the app</dt><dd>Click Install and restart. Your downloads carry on afterwards.</dd></div>
+  </dl>
+  <div class="get2"><div><h2>Let the next big folder download itself</h2><p>For Windows 10 and 11, and Macs with an Apple chip.</p></div><a class="btn" href="#download">Download the app</a></div>
+</section>
+
+
+<div class="sec safe">
+  <h2>Why it is safe</h2>
+  <p class="in">What happens to your files, your links and your password.</p>
+  <dl>
+    <div><dt>Your files come straight to you</dt><dd>They go from Dropbox, Google Drive or OneDrive directly to your computer. They never pass through our server, and we cannot see or open them.</dd></div>
+    <div><dt>Your Drive stays as it is</dt><dd>The app only downloads. It cannot change, move or delete anything in the shared folder.</dd></div>
+    <div><dt>No Google or Dropbox password</dt><dd>You only paste a shared link. The app never asks you to sign in to your Drive or Dropbox.</dd></div>
+    <div><dt>Your login is encrypted</dt><dd>Your login details are encrypted when they are sent and when they are saved on your computer. Nobody can read your password, not even us.</dd></div>
+    <div><dt>It saves only where you choose</dt><dd>You pick the folder. If files are already there, you can skip them, replace only the different ones or overwrite.</dd></div>
+    <div><dt>No card, no ads</dt><dd>You start without payment details. We do not sell your details or share them with advertisers.</dd></div>
+  </dl>
+</div>
+
+<div class="faq" id="questions">
+  <div class="sec"><h2>Questions</h2></div>
+  <div id="qs">
+  <details><summary>Why does Windows or Mac show a warning?</summary><p>That message means the app is new and does not have a paid Microsoft or Apple certificate yet. It does not mean a virus was found. Download it only from this page. To be extra sure, you can scan the file on virustotal.com before you open it.</p></details>
+  <details><summary>Which features are in the free trial?</summary><p>All of them, including Phone link (send links and watch progress from your phone), the download schedule and e-mail reports. After the trial, those three are part of the Pro and Lifetime plans.</p></details>
+  <details><summary>What if the drive is nearly full?</summary><p>Add a second save folder. When the first drive is almost full, the next folder takes over. The app pauses before a disk fills up, and carries on when you free space.</p></details>
+  <details><summary>I cannot sign in, or my trial ended</summary><p>Check the spelling (the password is case-sensitive) or use Forgot password. If your 14 days are over, or something still fails, tell us through Ask for help and we will get back to you.</p></details>
+  <details><summary>What do you record about my use?</summary><p>Simple counts: how often the app is opened, how many downloads, and which features are used. If something fails, also the step and the kind of problem, such as "disk full". Never file names, folder names or links. The Terms &amp; privacy page has the full list.</p></details>
+  <details><summary>The link does not download</summary><p>The folder must be shared as &ldquo;Anyone with the link&rdquo;. Private folders that need a sign-in cannot be downloaded.</p></details>
+  <details><summary>How do I check the file is genuine?</summary><p>Compare the SHA-256 fingerprint of the file you downloaded with these.</p><div class="fp"><div>Windows (the Setup file inside the zip)<code id="fpW">a567a9f4d3e6b033730dca95cc8e4e26a24c8adaee460b18a9738f80ef42c5f2</code></div><div>Mac (the zip)<code id="fpM">0a9e6f1b84fb93235a4b3574617a9600fea8e1146e6303efc2e5cf715eae4773</code></div></div></details>
+  </div>
+</div>
+
+<div class="cols" id="how">
 <div class="sec">
   <div class="hd"><h2>Install it</h2><div class="tabs"><button id="tW" class="on" type="button" aria-pressed="true">Windows</button><button id="tM" type="button" aria-pressed="false">Mac</button></div></div>
   <ol class="s" id="stW">
@@ -149,7 +297,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
 </div>
 
 <div class="sec">
-  <div class="hd"><h2>Use it</h2></div>
+  <div class="hd"><h2>How to use it</h2></div>
   <ol class="s">
     <li><b>Look around first, if you like</b><span>Click Skip for now at the bottom right to see the whole app with a sample download. No account needed.</span></li>
     <li><b>Create your free account</b><span>Type your name, e-mail and a password, then enter the 6-digit code we e-mail you. Already have an account? Sign in.</span></li>
@@ -159,33 +307,6 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:56px;padding-top:24p
   </ol>
 </div>
 </div>
-
-<div class="sec safe">
-  <h2>Why it is safe</h2>
-  <p class="in">What happens to your files, your links and your password.</p>
-  <dl>
-    <div><dt>Your files come straight to you</dt><dd>They go from Dropbox, Google Drive or OneDrive directly to your computer. They never pass through our server, and we cannot see or open them.</dd></div>
-    <div><dt>Your Drive stays as it is</dt><dd>The app only downloads. It cannot change, move or delete anything in the shared folder.</dd></div>
-    <div><dt>No Google or Dropbox password</dt><dd>You only paste a shared link. The app never asks you to sign in to your Drive or Dropbox.</dd></div>
-    <div><dt>Your login is encrypted</dt><dd>Your login details are encrypted when they are sent and when they are saved on your computer. Nobody can read your password, not even us.</dd></div>
-    <div><dt>It saves only where you choose</dt><dd>You pick the folder. If files are already there, you can skip them, replace only the different ones or overwrite.</dd></div>
-    <div><dt>No card, no ads</dt><dd>You start without payment details. We do not sell your details or share them with advertisers.</dd></div>
-  </dl>
-</div>
-
-<div class="faq">
-  <div class="sec"><h2>Questions</h2></div>
-  <div id="qs">
-  <details><summary>Why does Windows or Mac show a warning?</summary><p>That message means the app is new and does not have a paid Microsoft or Apple certificate yet. It does not mean a virus was found. Download it only from this page. To be extra sure, you can scan the file on virustotal.com before you open it.</p></details>
-  <details><summary>Which features are in the free trial?</summary><p>All of them, including Phone link (send links and watch progress from your phone), the download schedule and e-mail reports. After the trial, those three are part of the Pro and Lifetime plans.</p></details>
-  <details><summary>What if the drive is nearly full?</summary><p>Add a second save folder. When the first drive is almost full, the next folder takes over. The app pauses before a disk fills up, and carries on when you free space.</p></details>
-  <details><summary>I cannot sign in, or my trial ended</summary><p>Check the spelling (the password is case-sensitive) or use Forgot password. If your 14 days are over, or something still fails, tell us through Ask for help and we will get back to you.</p></details>
-  <details><summary>What do you record about my use?</summary><p>Simple counts: how often the app is opened, how many downloads, and which features are used. If something fails, also the step and the kind of problem, such as "disk full". Never file names, folder names or links. The Terms &amp; privacy page has the full list.</p></details>
-  <details><summary>The link does not download</summary><p>The folder must be shared as &ldquo;Anyone with the link&rdquo;. Private folders that need a sign-in cannot be downloaded.</p></details>
-  <details><summary>How do I check the file is genuine?</summary><p>Compare the SHA-256 fingerprint of the file you downloaded with these.</p><div class="fp"><div>Windows (the Setup file inside the zip)<code id="fpW">a567a9f4d3e6b033730dca95cc8e4e26a24c8adaee460b18a9738f80ef42c5f2</code></div><div>Mac (the zip)<code id="fpM">0a9e6f1b84fb93235a4b3574617a9600fea8e1146e6303efc2e5cf715eae4773</code></div></div></details>
-  </div>
-</div>
-
 <footer><a id="gw" href="#" target="_top">Windows guide</a><a id="gm" href="#" target="_top">Mac guide</a><a id="gh" href="#" target="_top">Ask for help</a><a id="gt" href="#" target="_top">Terms &amp; privacy</a></footer>
 </div>
 <script>
@@ -238,6 +359,22 @@ function fill(row, sfx, os) {
   box.addEventListener('pointerleave', function () { hold = false; });
   if (window.IntersectionObserver) new IntersectionObserver(function (x) { seen = x[x.length - 1].isIntersecting; }, { threshold: .3 }).observe(box);
   timer = setInterval(function () { if (!hold && seen && !document.hidden && !box.querySelector(':focus-visible')) next(); }, 3600);
+})();
+(function () {                                  // the hours are worked out from the visitor's own numbers; nothing is sent anywhere
+  var f = $('cF'), m = $('cM');
+  function n(v) { return v >= 10 ? Math.floor(v) : Math.floor(v * 2) / 2; }
+  function ex(min) { var h = Math.floor(min / 60), r = min % 60; return h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min'; }
+  function say(min) { var h = n(min / 60); return min < 60 ? min + ' minutes' : h + (h === 1 ? ' hour' : ' hours'); }
+  function show() {
+    var k = f.value * 52 / 12, hand = Math.round(k * m.value), app = Math.round(k * 2), won = hand - app, d = n(won * 12 / 480), max = [1, 2, 4, 8, 16, 24, 48].filter(function (x) { return x * 60 >= hand; })[0], w = function (v) { return v / max / .6 + '%'; }, i, x = '', y = '';
+    [f, m].forEach(function (e) { e.style.setProperty('--p', 100 * (e.value - e.min) / (e.max - e.min) + '%'); });
+    $('cFo').textContent = f.value; $('cMo').textContent = m.value; $('cA').textContent = ex(hand); $('cB').textContent = ex(app); $('cH').textContent = say(won);
+    $('bA').style.width = w(hand); $('bB').style.width = 'calc(' + w(app) + ' - 4px)'; $('bW').style.width = w(won);
+    for (i = 0; i <= 4; i++) x += '<span style="left:' + i * 25 + '%">' + (max < 4 ? max * 15 * i + ' min' : max / 4 * i + ' h') + '</span>';
+    for (i = 0; i < Math.floor(d); i++) y += '<i></i>';
+    $('cX').innerHTML = x; $('cT').innerHTML = y + (d % 1 ? '<i class="h"></i>' : ''); $('cT').className = d > 24 ? 'dy m' : 'dy'; $('cD').textContent = d + (d === 1 ? ' working day' : ' working days');
+  }
+  f.oninput = m.oninput = show; show();
 })();
 window.__som = function (r) {
   try {
